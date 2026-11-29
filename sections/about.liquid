@@ -35,7 +35,18 @@
       <span class="logo logo--mark about__mark" aria-hidden="true"></span>
       {%- render 'section-title', heading: s.heading, accent: s.heading_accent, id: 'about-title' -%}
       {%- if s.lede != blank -%}
-        <p class="about__lede">{{ s.lede | escape }}</p>
+        {%- comment -%}
+          Each sentence is one unit, so the lede breaks between sentences
+          ("A little earth. A little light. / A story of our own.") and not
+          mid-phrase. A unit still wraps inside itself on a narrow screen.
+        {%- endcomment -%}
+        {%- assign phrases = s.lede | escape | split: '. ' -%}
+        <p class="about__lede">
+          {%- for phrase in phrases -%}
+            <span class="about__phrase">{{ phrase }}{% unless forloop.last %}.{% endunless %}</span>
+            {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+          {%- endfor -%}
+        </p>
       {%- endif -%}
       {%- if s.intro != blank -%}
         <div class="about__intro about__rich">{{ s.intro }}</div>
@@ -59,8 +70,8 @@
 
     {%- comment -%} 3. A note from the founder, on papyrus like the paper it was written on {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-note">
-      <p class="eyebrow" id="about-note">{{ s.note_label | escape }}</p>
       <div class="about__letter">
+        <p class="eyebrow" id="about-note">{{ s.note_label | escape }}</p>
         {%- if s.note_title != blank -%}
           <h3 class="about__title">{{ s.note_title | escape }}</h3>
         {%- endif -%}

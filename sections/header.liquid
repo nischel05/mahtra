@@ -22,7 +22,7 @@
     </a>
     <nav class="site-nav" aria-label="{{ 'general.main_nav' | t }}">
       {%- for link in menu.links -%}
-        <a class="nav-link nav-extra" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        <a class="nav-link nav-extra nav-menu" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
       {%- endfor -%}
       {%- if section.settings.glyph_label != blank -%}
         <a class="nav-link glyph" href="{{ glyph_url }}">{{ section.settings.glyph_label | escape }}</a>

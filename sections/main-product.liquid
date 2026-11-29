@@ -13,7 +13,7 @@
 -%}
 <section class="piece" aria-labelledby="piece-title">
   <div class="piece__body">
-    <div class="piece__gallery{% if product.media.size < 2 %} piece__gallery--single{% endif %}">
+    <div class="piece__gallery">
       {%- for media in product.media -%}
         {%- case media.media_type -%}
           {%- when 'image' -%}
@@ -26,7 +26,7 @@
             -%}
             {{- media | image_url: width: 1400 | image_tag:
                 widths: '450, 700, 900, 1100, 1400',
-                sizes: '(min-width: 1304px) 360px, (min-width: 860px) calc((100vw - 64px) * 0.29), 50vw',
+                sizes: '(min-width: 1304px) 710px, (min-width: 860px) calc((100vw - 72px) * 0.58), calc(100vw - 48px)',
                 loading: loading,
                 decoding: 'async',
                 alt: alt -}}

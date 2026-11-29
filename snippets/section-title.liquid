@@ -7,6 +7,16 @@
   - accent: the one italic word, e.g. "Breeze"
   - id: the heading's id, for aria-labelledby
   - tag: h1 or h2 (default h2)
+
+  The space before the italic word is real text, so it survives copying and
+  screen readers. It is assigned, not written inside an if: Liquid drops a
+  block whose body is only whitespace, which once rendered "ABOUTUs".
 {%- endcomment -%}
-{%- assign tag = tag | default: 'h2' -%}
-<{{ tag }} class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{% if accent != blank %}{% if heading != blank %} {% endif %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>
+{%- liquid
+  assign tag = tag | default: 'h2'
+  assign gap = ''
+  if heading != blank and accent != blank
+    assign gap = ' '
+  endif
+-%}
+<{{ tag }} class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{{ gap }}{% if accent != blank %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>

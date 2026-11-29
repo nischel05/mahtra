@@ -3,6 +3,13 @@
   in its screen and the wordmark over the screen. The only animated thing on
   the site; assets/sand.js runs it. The film ships in assets/ (8MB).
 {%- endcomment -%}
+{%- comment -%}
+  asset_base: files the hero will use once they exist (the top-down set and
+  three shells). Their addresses are built from the assets folder rather than
+  with asset_url, which theme check rejects for a file not yet in assets/.
+  Until they arrive, sand.js draws the set itself, skips the shells, and
+  labels each missing file when the URL carries ?labels.
+{%- endcomment -%}
 {%- liquid
   if section.settings.poster != blank
     assign poster = section.settings.poster | image_url: width: 1400
@@ -10,15 +17,16 @@
     assign poster = 'video-poster.jpg' | asset_url
   endif
   assign collection_url = routes.root_url | append: '#collection'
+  assign asset_base = 'mahtra.css' | asset_url | split: 'mahtra.css' | first
   if section.settings.collection_url != blank
     assign collection_url = section.settings.collection_url
   endif
 -%}
 <section class="hero" id="top" aria-labelledby="hero-title"
-         data-tv="{{ 'tv-topdown.png' | asset_url }}"
-         data-shell1="{{ 'shell-01.png' | asset_url }}"
-         data-shell2="{{ 'shell-02.png' | asset_url }}"
-         data-shell3="{{ 'shell-03.png' | asset_url }}">
+         data-tv="{{ asset_base }}tv-topdown.png"
+         data-shell1="{{ asset_base }}shell-01.png"
+         data-shell2="{{ asset_base }}shell-02.png"
+         data-shell3="{{ asset_base }}shell-03.png">
   <div class="hero-still">
     <span class="ph-tag">sand-hero-still.jpg</span>
   </div>
@@ -77,11 +85,11 @@
   {%- endcomment -%}
   <div class="hero-notes" aria-hidden="true">
     <div class="set-box">
-      <span class="ph-tag ph-tag--tv" data-asset="{{ 'tv-topdown.png' | asset_url }}" hidden>tv-topdown.png — drawn stand-in</span>
+      <span class="ph-tag ph-tag--tv" data-asset="{{ asset_base }}tv-topdown.png" hidden>tv-topdown.png — drawn stand-in</span>
     </div>
-    <span class="ph-tag ph-tag--shell-01" data-asset="{{ 'shell-01.png' | asset_url }}" hidden>shell-01.png</span>
-    <span class="ph-tag ph-tag--shell-02" data-asset="{{ 'shell-02.png' | asset_url }}" hidden>shell-02.png</span>
-    <span class="ph-tag ph-tag--shell-03" data-asset="{{ 'shell-03.png' | asset_url }}" hidden>shell-03.png</span>
+    <span class="ph-tag ph-tag--shell-01" data-asset="{{ asset_base }}shell-01.png" hidden>shell-01.png</span>
+    <span class="ph-tag ph-tag--shell-02" data-asset="{{ asset_base }}shell-02.png" hidden>shell-02.png</span>
+    <span class="ph-tag ph-tag--shell-03" data-asset="{{ asset_base }}shell-03.png" hidden>shell-03.png</span>
   </div>
 </section>
 

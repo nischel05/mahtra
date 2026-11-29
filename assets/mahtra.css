@@ -270,6 +270,7 @@ html.is-loading { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;   /* the logo never touches the nav */
   padding: 0 var(--gutter);
 }
 .site-header a { pointer-events: auto; }
@@ -284,6 +285,7 @@ html.is-loading { overflow: hidden; }
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: inherit;
   text-decoration: none;
 }
@@ -364,6 +366,11 @@ html.is-loading { overflow: hidden; }
 .glyph--film:hover,
 .glyph--sound:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
+/* Phones and small tablets: the mark, Enquire and the bag only. The menu's
+   links are on-page anchors the visitor reaches by scrolling. */
+@media (max-width: 767px) {
+  .site-nav .nav-menu { display: none; }
+}
 @media (max-width: 559px) {
   .site-nav { gap: 16px; }
   /* Not enough room beside three nav links: the mark alone. */
@@ -515,8 +522,10 @@ body:not(.template-index) .page-main { padding-top: 64px; }
     row-gap: 64px;
   }
 }
-@media (max-width: 559px) {
-  .product-grid { grid-template-columns: minmax(0, 1fr); }
+/* Under 768px: still two to a row, closer together, so eight pieces are
+   four screens rather than eight. Names may wrap to two lines. */
+@media (max-width: 767px) {
+  .product-grid { column-gap: 16px; row-gap: 40px; }
 }
 
 .product__media {
@@ -1015,16 +1024,34 @@ html.has-panel { overflow: hidden; }
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: start;
   }
+  /* Title, price, size and Add to bag stay in view while the images scroll:
+     the header's 64px plus 24px. */
   .piece__info {
     position: sticky;
-    top: 88px;
+    top: calc(64px + 24px);
   }
 }
 
+/* The gallery: one column, each image the full width of the gallery column,
+   8px apart. Below 860px it becomes a swipeable row, one image per view,
+   above the details. */
 .piece__gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
+}
+@media (max-width: 859px) {
+  .piece__gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .piece__gallery > * {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
 }
 .piece__gallery img {
   display: block;
@@ -1138,9 +1165,8 @@ html.has-panel { overflow: hidden; }
    --------------------------------------------------------------- */
 .about-panel { width: 100%; }
 .about {
-  max-width: 1040px;
   margin: 0 auto;
-  padding: 8px var(--gutter) 96px;
+  padding: 8px clamp(24px, 6vw, 96px) 96px;
 }
 .about__head {
   max-width: 760px;
@@ -1152,17 +1178,20 @@ html.has-panel { overflow: hidden; }
   margin: 0 auto 28px;
   color: var(--tomb);
 }
+/* The opening lede and the closing line share one size, bookending the panel. */
 .about__lede {
   margin: 24px 0 0;
   font-family: var(--serif);
-  font-size: clamp(34px, 5vw, 64px);
+  font-size: clamp(30px, 4vw, 44px);
   font-weight: 300;
   line-height: 1.05;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
+/* A sentence of the lede: breaks fall between sentences where they fit. */
+.about__phrase { display: inline-block; max-width: 100%; }
 .about__intro {
-  max-width: 62ch;
+  max-width: 680px;
   margin: 32px auto 0;
   text-align: left;   /* five paragraphs read better from a straight edge */
 }
@@ -1185,7 +1214,7 @@ html.has-panel { overflow: hidden; }
   border-bottom: 1px solid var(--hairline);
 }
 .about__title {
-  margin: 0 0 16px;
+  margin: 0 0 24px;
   font-family: var(--serif);
   font-size: clamp(26px, 3.4vw, 42px);
   font-weight: 300;
@@ -1193,10 +1222,9 @@ html.has-panel { overflow: hidden; }
 }
 
 .about__quote {
-  max-width: 22ch;
   margin: 56px auto 0;
   font-family: var(--serif);
-  font-size: clamp(26px, 3.4vw, 42px);
+  font-size: clamp(24px, 2.6vw, 32px);
   font-style: italic;
   font-weight: 400;
   line-height: 1.25;
@@ -1213,7 +1241,12 @@ html.has-panel { overflow: hidden; }
 }
 .about__letter .about__rich > p { margin: 0 0 18px; }
 .about__letter .about__rich > :last-child { margin-bottom: 0; }
-.about__letter .about__title { margin-bottom: 24px; }
+/* The note's label sits inside the papyrus, above its title. */
+.about__letter > .eyebrow {
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--hairline);
+}
 .about__letter .about__sign {
   font-family: var(--serif);
   font-size: 22px;
@@ -1229,6 +1262,10 @@ html.has-panel { overflow: hidden; }
   gap: 8px;
   margin: 0 0 32px;
 }
+/* Phones: the two photographs stack, full width. */
+@media (max-width: 599px) {
+  .about__pair { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
 .about__pair figure { margin: 0; }
 .about__pair img {
   display: block;
@@ -1238,29 +1275,27 @@ html.has-panel { overflow: hidden; }
   object-fit: cover;
 }
 .about__pair figcaption { margin-top: 12px; }
-.about__text { max-width: 62ch; }
 
 .about__values {
   list-style: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px var(--gutter);
+  gap: 48px 56px;
   margin: 0;
   padding: 0;
 }
-/* Four beliefs: two by two above 560px. */
-@media (min-width: 560px) {
+/* Four beliefs: two by two from 600px. */
+@media (min-width: 600px) {
   .about__values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* Belief titles are set in italic, as the founder supplied them. */
-.about__values .about__title { font-size: clamp(24px, 2.6vw, 32px); font-style: italic; font-weight: 400; }
+.about__values .about__title { margin-bottom: 16px; font-size: clamp(24px, 2.6vw, 32px); font-style: italic; font-weight: 400; }
 .about__values p { margin: 0; }
 
 .about__close {
   margin-top: clamp(80px, 10vw, 128px);
   text-align: center;
 }
-.about__close .about__lede { font-size: clamp(30px, 4vw, 48px); }
 /* Part 6 ends in the closing line: a shorter gap after its own text. */
 .about__block .about__close { margin-top: clamp(56px, 7vw, 88px); }
 .about__actions {
@@ -1278,6 +1313,24 @@ html.has-panel { overflow: hidden; }
   text-transform: uppercase;
 }
 
+/* One reading column. Every part sits on one centred axis: a 680px column
+   for labels, titles, text, the papyrus and the closing, with body text
+   left-aligned inside it; the photograph pair and the belief cards widen
+   to 880px. Placed last so its side margins win over the rules above. */
+.about__block {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.about__block > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.about__block > .about__pair,
+.about__block > .about__values { max-width: 880px; }
+.about__block > .about__quote { max-width: 600px; }
+
 /* ===============================================================
    Shopify theme additions (November 2026)
    Price, stock, the product page, the bag and Shopify's own pages.
@@ -1285,8 +1338,10 @@ html.has-panel { overflow: hidden; }
    =============================================================== */
 
 /* Tile price and stock */
+/* 6px under the name (or the fabric line), 14px above Enquire. */
+.product__name + .product__meta:not(.product__price) { margin-bottom: 0; }
 .product__price {
-  margin: -8px 0 14px;
+  margin: 6px 0 14px;
   font-variant-numeric: lining-nums tabular-nums;
 }
 .product__sold {
@@ -1328,7 +1383,6 @@ html.has-panel { overflow: hidden; }
 .piece__desc a { color: var(--tomb); text-underline-offset: 5px; }
 .piece__desc a:hover,
 .piece__desc a:focus-visible { color: var(--olive); }
-.piece__gallery--single { grid-template-columns: minmax(0, 1fr); }
 .piece__gallery img,
 .piece__gallery video {
   display: block;
