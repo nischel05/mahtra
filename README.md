@@ -43,8 +43,16 @@ Every headline, paragraph and link label is a setting in the theme editor. Visit
 that is not a setting (field labels, "Add to bag", "Sold out", "Bag (n)") is in
 `locales/en.default.json`.
 
-The About panel's defaults are the founder's own words, word for word, except the "Limited
-drops" card (client, November 2026).
+The About panel is the founder's own writing (November 2026), word for word, in six parts:
+Opening, The story of Maht & Ra, A note from the founder (on papyrus), The inspiration (with the
+Egypt and Greece photographs), What we believe (four Card blocks) and A little note before you
+go. Each label, title and lede is a text setting and each body is rich text, under About panel
+in the theme editor. Her copy is both the section's defaults and the homepage template's saved
+settings (`templates/index.json`). Edit it in the theme editor, which saves to the template.
+
+The editorial overlay ("Inspired by the earth. Drawn to the light."), the enquiry introduction
+and the footer's newsletter line also come from her November 2026 copy. The name is "Maht Ra";
+the Instagram handle stays @mahtracouture.
 
 **Invented, to replace:** the bag's note ("Shipping and taxes are worked out at checkout."), the
 empty-bag and empty-collection lines, the 404 page's heading and text, the password page's

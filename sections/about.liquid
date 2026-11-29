@@ -1,9 +1,10 @@
 {%- comment -%}
   About: not a section of the page but a full-screen dialog, opened from any
   link to #about and on arrival at /#about, so it can be shared.
-  The copy is the founder's own, from @mahtracouture, used with her
-  permission: the defaults below are her words, word for word. The one
-  exception is the "Limited drops" card (client, November 2026).
+  SOURCE: founder, November 2026 (about-copy.md). Her own writing, in six
+  parts: Opening, The story of Maht & Ra, A note from the founder, The
+  inspiration, What we believe, A little note before you go. The defaults
+  below and templates/index.json carry it word for word; keep them together.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -29,42 +30,50 @@
   </div>
 
   <article class="about">
+    {%- comment -%} 1. Opening {%- endcomment -%}
     <header class="about__head">
       <span class="logo logo--mark about__mark" aria-hidden="true"></span>
       {%- render 'section-title', heading: s.heading, accent: s.heading_accent, id: 'about-title' -%}
-      <p class="about__lede">{{ s.lede | escape }}</p>
-      <p class="about__intro">{{ s.intro | escape }}</p>
+      {%- if s.lede != blank -%}
+        <p class="about__lede">{{ s.lede | escape }}</p>
+      {%- endif -%}
+      {%- if s.intro != blank -%}
+        <div class="about__intro about__rich">{{ s.intro }}</div>
+      {%- endif -%}
+      {%- if s.intro_sign != blank -%}
+        <p class="about__signoff">{{ s.intro_sign | escape }}</p>
+      {%- endif -%}
     </header>
 
-    <section class="about__block" aria-labelledby="about-name">
-      <p class="eyebrow" id="about-name">{{ s.names_label | escape }}</p>
-      <dl class="about__names">
-        <div>
-          <dt>{{ s.name_1 | escape }}</dt>
-          <dd>{{ s.name_1_text | escape }}</dd>
-        </div>
-        <div>
-          <dt>{{ s.name_2 | escape }}</dt>
-          <dd>{{ s.name_2_text | escape }}</dd>
-        </div>
-      </dl>
-      <p class="about__bridge">{{ s.bridge | escape }}</p>
-      <p class="about__quote">{{ s.quote | escape }}</p>
+    {%- comment -%} 2. The story of Maht & Ra {%- endcomment -%}
+    <section class="about__block" aria-labelledby="about-story">
+      <p class="eyebrow" id="about-story">{{ s.story_label | escape }}</p>
+      {%- if s.story_title != blank -%}
+        <h3 class="about__title">{{ s.story_title | escape }}</h3>
+      {%- endif -%}
+      <div class="about__text about__rich">{{ s.story_body }}</div>
+      {%- if s.story_quote != blank -%}
+        <p class="about__quote">{{ s.story_quote | escape }}</p>
+      {%- endif -%}
     </section>
 
-    <section class="about__block" aria-labelledby="about-letter">
-      <p class="eyebrow" id="about-letter">{{ s.letter_label | escape }}</p>
-      <p class="about__context">{{ s.letter_context | escape }}</p>
-      {%- comment -%} The letter sits on papyrus, like the paper it was written on. {%- endcomment -%}
+    {%- comment -%} 3. A note from the founder, on papyrus like the paper it was written on {%- endcomment -%}
+    <section class="about__block" aria-labelledby="about-note">
+      <p class="eyebrow" id="about-note">{{ s.note_label | escape }}</p>
       <div class="about__letter">
-        <p class="about__salute">{{ s.letter_salute | escape }}</p>
-        {{ s.letter_body }}
-        <p class="about__sign">{{ s.letter_sign | escape }}</p>
+        {%- if s.note_title != blank -%}
+          <h3 class="about__title">{{ s.note_title | escape }}</h3>
+        {%- endif -%}
+        <div class="about__rich">{{ s.note_body }}</div>
+        {%- if s.note_sign != blank -%}
+          <p class="about__sign">{{ s.note_sign | escape | newline_to_br }}</p>
+        {%- endif -%}
       </div>
     </section>
 
-    <section class="about__block" aria-labelledby="about-roots">
-      <p class="eyebrow" id="about-roots">{{ s.roots_label | escape }}</p>
+    {%- comment -%} 4. The inspiration, with the Egypt and Greece pair {%- endcomment -%}
+    <section class="about__block" aria-labelledby="about-inspiration">
+      <p class="eyebrow" id="about-inspiration">{{ s.inspiration_label | escape }}</p>
       <div class="about__pair">
         <figure>
           {%- if s.image_left != blank -%}
@@ -83,12 +92,15 @@
           <figcaption class="eyebrow">{{ s.image_right_caption | escape }}</figcaption>
         </figure>
       </div>
-      <h3 class="about__title">{{ s.roots_title | escape }}</h3>
-      <p class="about__text">{{ s.roots_text | escape }}</p>
+      {%- if s.inspiration_title != blank -%}
+        <h3 class="about__title">{{ s.inspiration_title | escape }}</h3>
+      {%- endif -%}
+      <div class="about__text about__rich">{{ s.inspiration_body }}</div>
     </section>
 
-    <section class="about__block" aria-labelledby="about-made">
-      <p class="eyebrow" id="about-made">{{ s.values_label | escape }}</p>
+    {%- comment -%} 5. What we believe: one card block per belief {%- endcomment -%}
+    <section class="about__block" aria-labelledby="about-beliefs">
+      <p class="eyebrow" id="about-beliefs">{{ s.beliefs_label | escape }}</p>
       <ul class="about__values">
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>
@@ -99,17 +111,22 @@
       </ul>
     </section>
 
-    <div class="about__close">
-      <p class="about__lede">{{ s.closing | escape }}</p>
-      <div class="about__actions">
-        {%- if s.button_label != blank -%}
-          <a class="button" href="{{ s.button_url | default: '#collection' }}">{{ s.button_label | escape }}</a>
-        {%- endif -%}
-        {%- if s.follow_label != blank -%}
-          <a class="text-link" href="{{ s.follow_url }}" rel="me noopener">{{ s.follow_label | escape }}</a>
-        {%- endif -%}
+    {%- comment -%} 6. A little note before you go {%- endcomment -%}
+    <section class="about__block" aria-labelledby="about-goodbye">
+      <p class="eyebrow" id="about-goodbye">{{ s.goodbye_label | escape }}</p>
+      <div class="about__text about__rich">{{ s.goodbye_body }}</div>
+      <div class="about__close">
+        <p class="about__lede">{{ s.closing | escape }}</p>
+        <div class="about__actions">
+          {%- if s.button_label != blank -%}
+            <a class="button" href="{{ s.button_url | default: '#collection' }}">{{ s.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if s.follow_label != blank -%}
+            <a class="text-link" href="{{ s.follow_url }}" rel="me noopener">{{ s.follow_label | escape }}</a>
+          {%- endif -%}
+        </div>
       </div>
-    </div>
+    </section>
   </article>
 </dialog>
 
@@ -120,62 +137,237 @@
   "limit": 1,
   "max_blocks": 6,
   "settings": [
-    { "type": "paragraph", "content": "Opens over the page from any link to #about. The founder's own words, from @mahtracouture." },
-    { "type": "header", "content": "Opening" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Our" },
-    { "type": "text", "id": "heading_accent", "label": "Heading, italic word", "default": "Story" },
-    { "type": "text", "id": "lede", "label": "Lede", "default": "Born to the rising sun, creating her own." },
-    { "type": "textarea", "id": "intro", "label": "Introduction", "default": "Maht Ra Couture is resort wear and everyday wear, built over years, through delays and challenges, and finally here. It is the empowerment of a woman and her individuality, an invitation for her inner goddess to come out. And it is a tribute to a father: a gesture of love, a deep breath in the chaos to balance it out." },
-
-    { "type": "header", "content": "The name" },
-    { "type": "text", "id": "names_label", "label": "Label", "default": "The name" },
-    { "type": "text", "id": "name_1", "label": "First name", "default": "Ra" },
-    { "type": "textarea", "id": "name_1_text", "label": "First name, meaning", "default": "The ancient Egyptian god of the sun, of order and creation. The father, the source of light." },
-    { "type": "text", "id": "name_2", "label": "Second name", "default": "Ma’at" },
-    { "type": "textarea", "id": "name_2_text", "label": "Second name, meaning", "default": "His daughter: truth, balance, and the order that sustains his light. Without Ma’at, the cosmos would collapse." },
-    { "type": "textarea", "id": "bridge", "label": "Line beneath", "default": "Maht Ra is our modern interpretation of that story, merged with a tribute to a father." },
-    { "type": "textarea", "id": "quote", "label": "Quote", "default": "Ra is the light she inherits. Maht is the daughter who carries it forward." },
-
-    { "type": "header", "content": "The letter" },
-    { "type": "text", "id": "letter_label", "label": "Label", "default": "Letter 00 · A tribute to my father" },
-    { "type": "textarea", "id": "letter_context", "label": "Line before the letter", "default": "We begin with a moment for someone who isn’t here to share this journey in person: the one who protected, who provided, who loved and who supported." },
-    { "type": "text", "id": "letter_salute", "label": "Salutation", "default": "Dear Pa," },
+    {
+      "type": "paragraph",
+      "content": "Opens over the page from any link to #about. The founder’s own words (November 2026)."
+    },
+    {
+      "type": "header",
+      "content": "1. Opening"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About",
+      "info": "Set in uppercase."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading, italic word",
+      "default": "Us"
+    },
+    {
+      "type": "text",
+      "id": "lede",
+      "label": "Lede",
+      "default": "A little earth. A little light. A story of our own."
+    },
     {
       "type": "richtext",
-      "id": "letter_body",
-      "label": "Letter",
-      "default": "<p>There are so many things I wish I could share with you. Maht Ra is one of them. I wish you could see the outcomes of things you sowed.</p><p>In so many ways, this little beginning carries pieces of you: the courage to dream, the belief to keep going, and the strength to find my own way.</p><p>Perhaps that is what I hope Maht Ra will be, too. More than clothes, more than a name, something that grows with purpose, carries a little kindness, and leaves room for something meaningful to take shape over time.</p><p>This is where our story begins. For you. For us. And for all the warmth still waiting to be shared.</p>"
+      "id": "intro",
+      "label": "Text",
+      "default": "<p>Maht Ra was born from a love for beautiful clothes, meaningful stories and the freedom to be yourself.</p><p>We are a contemporary Indian resort wear label inspired by the warmth of the sun, the earthy tones found in heritages and the beauty of discovering new places. Our collections bring together relaxed silhouettes, thoughtful details and a sense of ease that makes getting dressed feel effortless.</p><p>We believe clothes should feel as good as they look. Pieces you reach for on a holiday, pack for a spontaneous getaway, or wear simply for any occasion because the day feels right.</p><p>We create in limited quantities because we like the idea of clothing feeling personal. Not everything needs to be everywhere.</p><p>At Maht Ra, every collection is a little journey of its own, shaped by the places, people, stories and moments that inspire us.</p>"
     },
-    { "type": "text", "id": "letter_sign", "label": "Sign-off", "default": "Love, the daughter that will make it on her own." },
-
-    { "type": "header", "content": "Where it comes from" },
-    { "type": "text", "id": "roots_label", "label": "Label", "default": "Where it comes from" },
-    { "type": "image_picker", "id": "image_left", "label": "Left photograph", "info": "Cropped to 4:5. Until one is chosen, the theme file about-egypt.jpg stands in." },
-    { "type": "text", "id": "image_left_alt", "label": "Left photograph, description", "default": "Ivory long-sleeved wrap dress against a sandstone column carved with hieroglyphs" },
-    { "type": "text", "id": "image_left_caption", "label": "Left caption", "default": "Egypt" },
-    { "type": "image_picker", "id": "image_right", "label": "Right photograph", "info": "Cropped to 4:5. Until one is chosen, the theme file about-greece.jpg stands in." },
-    { "type": "text", "id": "image_right_alt", "label": "Right photograph, description", "default": "The one-shoulder set and the stripe halter dress on white marble steps below a colonnade" },
-    { "type": "text", "id": "image_right_caption", "label": "Right caption", "default": "Greece" },
-    { "type": "text", "id": "roots_title", "label": "Title", "default": "The rich tapestry of Egypt, the artistry of Greece." },
-    { "type": "textarea", "id": "roots_text", "label": "Text", "default": "We set out to make timeless pieces as breathable as a sun-soaked retreat in Greece and as precise as the pyramids of Egypt: earthy hues with vibrant splashes, mythology and architecture, and the heritage of our roots kept alive. In them, we hope you find freedom, lightness and tranquillity." },
-
-    { "type": "header", "content": "Made for you" },
-    { "type": "text", "id": "values_label", "label": "Label", "default": "Made for you" },
-
-    { "type": "header", "content": "Closing" },
-    { "type": "text", "id": "closing", "label": "Closing line", "default": "Maht’s journey has only just begun." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "View the collection" },
-    { "type": "url", "id": "button_url", "label": "Button link", "info": "Leave empty to jump to the collection." },
-    { "type": "text", "id": "follow_label", "label": "Second link label", "default": "Follow on Instagram" },
-    { "type": "url", "id": "follow_url", "label": "Second link", "default": "https://www.instagram.com/mahtracouture" }
+    {
+      "type": "text",
+      "id": "intro_sign",
+      "label": "Sign-off",
+      "default": "Made to move with you. Made to feel like you.",
+      "info": "Set in italic."
+    },
+    {
+      "type": "header",
+      "content": "2. The story"
+    },
+    {
+      "type": "text",
+      "id": "story_label",
+      "label": "Label",
+      "default": "The story of Maht & Ra"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Title",
+      "default": "His light. Her truth. Her own horizon."
+    },
+    {
+      "type": "richtext",
+      "id": "story_body",
+      "label": "Text",
+      "default": "<p>Every story has a beginning. Ours begins with the house of the rising sun.</p><p>In ancient Egyptian mythology, Ra was the sun god, a symbol of light, creation and life. Ma’at, associated with Ra and described in some traditions as his daughter, represented truth, balance and harmony.</p><p>We found something beautiful in their connection.</p><p>A father who gives light, and a daughter who carries it forward, finding her own way in the world.</p><p>This became the inspiration behind Maht Ra.</p><p>Maht is our modern interpretation of this story and a tribute to the fathers — a woman rooted in what she inherits, but never defined by it. She carries her history with her, embraces where she comes from and remains curious about where she is going.</p><p>For us, Maht Ra is about that balance. Between tradition and freedom, softness and strength, belonging and becoming.</p>"
+    },
+    {
+      "type": "text",
+      "id": "story_quote",
+      "label": "Pull quote",
+      "default": "It is a reminder that you can carry the light someone gave you, your roots and where you come from and still find your own.",
+      "info": "The part’s last line, set large."
+    },
+    {
+      "type": "header",
+      "content": "3. A note from the founder"
+    },
+    {
+      "type": "text",
+      "id": "note_label",
+      "label": "Label",
+      "default": "A note from the founder"
+    },
+    {
+      "type": "text",
+      "id": "note_title",
+      "label": "Title",
+      "default": "Some stories are personal. This one always will be."
+    },
+    {
+      "type": "richtext",
+      "id": "note_body",
+      "label": "Letter",
+      "default": "<p>Maht Ra began as an idea I wanted to bring to life. But somewhere along the way, it became something much closer to my heart.</p><p>My father has been one of the biggest influences in my life. His belief in me, his encouragement and the confidence he gave me to follow my visions are things I continue to carry.</p><p>When I started thinking about the name and the story behind the brand, I kept coming back to the relationship between a father and daughter. The kind of love that gives you roots, but also gives you the confidence to find your own wings. He passed away in 2025 and I couldn’t think of a better way to keep his love for his daughter and his legacy of learning, reshaping, dreaming, failing and achieving alive.</p><p>That is when Maht Ra became the world I wanted to build and to represent for us daughters.</p><p>It is my way of bringing together two things I love: the creative freedom of building something of my own and the values and memories that have shaped the person I am.</p><p>I don’t know exactly where this journey will take us. And perhaps that is the best part of beginning something new.</p><p>I hope Maht Ra grows into a brand people feel connected to, not just for what they wear, but for what it stands for.</p><p>A little piece of my story, shared with everyone who finds a place in it. And a little piece of your interpretation makes it your story to own.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "note_sign",
+      "label": "Sign-off",
+      "default": "With love,\nThe Founder, Maht Ra",
+      "info": "Each line break is kept."
+    },
+    {
+      "type": "header",
+      "content": "4. The inspiration"
+    },
+    {
+      "type": "text",
+      "id": "inspiration_label",
+      "label": "Label",
+      "default": "The inspiration"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_left",
+      "label": "Left photograph",
+      "info": "Cropped to 4:5. Until one is chosen, the theme file about-egypt.jpg stands in."
+    },
+    {
+      "type": "text",
+      "id": "image_left_alt",
+      "label": "Left photograph, description",
+      "default": "Ivory long-sleeved wrap dress against a sandstone column carved with hieroglyphs"
+    },
+    {
+      "type": "text",
+      "id": "image_left_caption",
+      "label": "Left caption",
+      "default": "Egypt"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_right",
+      "label": "Right photograph",
+      "info": "Cropped to 4:5. Until one is chosen, the theme file about-greece.jpg stands in."
+    },
+    {
+      "type": "text",
+      "id": "image_right_alt",
+      "label": "Right photograph, description",
+      "default": "The one-shoulder set and the stripe halter dress on white marble steps below a colonnade"
+    },
+    {
+      "type": "text",
+      "id": "image_right_caption",
+      "label": "Right caption",
+      "default": "Greece"
+    },
+    {
+      "type": "text",
+      "id": "inspiration_title",
+      "label": "Title",
+      "default": "Inspired by the earth. Drawn to the light."
+    },
+    {
+      "type": "richtext",
+      "id": "inspiration_body",
+      "label": "Text",
+      "default": "<p>Our inspiration comes from the little things that make a place stay with you.</p><p>The warmth of a late afternoon sun. The movement of fabric in the wind. The colours of a desert landscape. Old architecture, distant coastlines and the feeling of having nowhere in particular to be.</p><p>We are drawn to earthy palettes, Grecian and Egyptian-inspired forms, subtle embroidery and silhouettes that allow you to move freely.</p><p>There is a little history in our inspiration, a little mythology in our storytelling and a lot of the present in the way we design.</p><p>We want our clothes to feel timeless without feeling traditional, distinctive without feeling overdone, and effortless without losing their character.</p><p>Because inspiration is everywhere. Sometimes, you just have to slow down enough to notice it.</p><p>We wanted us daughters to be the aesthetic, to make yourself feel like home with the warmth of the sun, the kiss of the waves, the touch of the winds, in it all, breathe a little wherever it may be.</p>"
+    },
+    {
+      "type": "header",
+      "content": "5. What we believe"
+    },
+    {
+      "type": "text",
+      "id": "beliefs_label",
+      "label": "Label",
+      "default": "What we believe",
+      "info": "The beliefs themselves are the Card blocks below."
+    },
+    {
+      "type": "header",
+      "content": "6. A little note before you go"
+    },
+    {
+      "type": "text",
+      "id": "goodbye_label",
+      "label": "Label",
+      "default": "A little note before you go"
+    },
+    {
+      "type": "richtext",
+      "id": "goodbye_body",
+      "label": "Text",
+      "default": "<p>Maht Ra is still finding its way, growing one idea, one collection and one story at a time.</p><p>If you’ve found us, we’re glad you’re here.</p><p>We hope you find something you love, something that feels like you, and perhaps a little more confidence and strength to find your own horizon through its challenges.</p>"
+    },
+    {
+      "type": "text",
+      "id": "closing",
+      "label": "Closing line",
+      "default": "Welcome to Maht Ra.",
+      "info": "Set large."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "View the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link",
+      "info": "Leave empty to jump to the collection."
+    },
+    {
+      "type": "text",
+      "id": "follow_label",
+      "label": "Second link label",
+      "default": "Follow on Instagram"
+    },
+    {
+      "type": "url",
+      "id": "follow_url",
+      "label": "Second link",
+      "default": "https://www.instagram.com/mahtracouture"
+    }
   ],
   "blocks": [
     {
       "type": "value",
       "name": "Card",
       "settings": [
-        { "type": "text", "id": "title", "label": "Title" },
-        { "type": "textarea", "id": "text", "label": "Text" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Set in italic."
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
       ]
     }
   ],
@@ -183,12 +375,41 @@
     {
       "name": "About panel",
       "blocks": [
-        { "type": "value", "settings": { "title": "Limited drops", "text": "Each piece is made in a small run, and can be customised to you." } },
-        { "type": "value", "settings": { "title": "One of a kind", "text": "A unique design on every garment, telling its own tale of mysteries and unexplored stories." } },
-        { "type": "value", "settings": { "title": "Comfort from within", "text": "Elegant, timeless and sustainable, so you feel free and at ease on every occasion." } }
+        {
+          "type": "value",
+          "settings": {
+            "title": "Individuality over excess.",
+            "text": "We love the idea of finding something that feels like it was made just for you. That is why we work with limited quantities."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Ease over occasion.",
+            "text": "Beautiful clothes shouldn’t need a special reason. They should fit into your life, wherever it takes you."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Thoughtfulness in every detail.",
+            "text": "From the silhouettes we choose to the fabrics and finishing, we want every detail to have a reason behind it."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Stories worth carrying.",
+            "text": "We believe the best things we create carry a little meaning beyond themselves."
+          }
+        }
       ]
     }
   ],
-  "enabled_on": { "templates": ["index"] }
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
 }
 {% endschema %}

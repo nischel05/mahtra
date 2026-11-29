@@ -1133,8 +1133,8 @@ html.has-panel { overflow: hidden; }
 
 /* ---------------------------------------------------------------
    About: a full-screen panel, opened from the footer and the brand
-   line, with its own address (#about). Copy adapted from the
-   founder's Instagram, with her permission.
+   line, with its own address (#about). The founder's own writing
+   (November 2026), in six parts.
    --------------------------------------------------------------- */
 .about-panel { width: 100%; }
 .about {
@@ -1164,6 +1164,18 @@ html.has-panel { overflow: hidden; }
 .about__intro {
   max-width: 62ch;
   margin: 32px auto 0;
+  text-align: left;   /* five paragraphs read better from a straight edge */
+}
+/* Rich text bodies: paragraph spacing, none after the last */
+.about__rich > p { margin: 0 0 1.1em; }
+.about__rich > :last-child { margin-bottom: 0; }
+.about__signoff {
+  margin: 32px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .about__block { margin-top: clamp(72px, 9vw, 120px); }
@@ -1180,30 +1192,6 @@ html.has-panel { overflow: hidden; }
   line-height: 1.15;
 }
 
-.about__names {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px var(--gutter);
-  margin: 0;
-}
-@media (min-width: 560px) {
-  .about__names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.about__names dt {
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.6vw, 44px);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.1;
-}
-.about__names dd {
-  max-width: 44ch;
-  margin: 10px 0 0;
-}
-.about__bridge {
-  max-width: 62ch;
-  margin: 40px 0 0;
-}
 .about__quote {
   max-width: 22ch;
   margin: 56px auto 0;
@@ -1223,8 +1211,9 @@ html.has-panel { overflow: hidden; }
   padding: clamp(32px, 6vw, 64px);
   background: var(--papyrus) var(--img-papyrus) 0 0 / 800px repeat;
 }
-.about__letter p { margin: 0 0 18px; }
-.about__letter .about__salute,
+.about__letter .about__rich > p { margin: 0 0 18px; }
+.about__letter .about__rich > :last-child { margin-bottom: 0; }
+.about__letter .about__title { margin-bottom: 24px; }
 .about__letter .about__sign {
   font-family: var(--serif);
   font-size: 22px;
@@ -1233,11 +1222,6 @@ html.has-panel { overflow: hidden; }
   line-height: 1.4;
 }
 .about__letter .about__sign { margin: 28px 0 0; }
-.about__context {
-  max-width: 62ch;
-  margin: 0 auto 32px;
-  text-align: center;
-}
 
 .about__pair {
   display: grid;
@@ -1264,10 +1248,12 @@ html.has-panel { overflow: hidden; }
   margin: 0;
   padding: 0;
 }
-@media (min-width: 860px) {
-  .about__values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Four beliefs: two by two above 560px. */
+@media (min-width: 560px) {
+  .about__values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.about__values .about__title { font-size: clamp(24px, 2.6vw, 32px); }
+/* Belief titles are set in italic, as the founder supplied them. */
+.about__values .about__title { font-size: clamp(24px, 2.6vw, 32px); font-style: italic; font-weight: 400; }
 .about__values p { margin: 0; }
 
 .about__close {
@@ -1275,6 +1261,8 @@ html.has-panel { overflow: hidden; }
   text-align: center;
 }
 .about__close .about__lede { font-size: clamp(30px, 4vw, 48px); }
+/* Part 6 ends in the closing line: a shorter gap after its own text. */
+.about__block .about__close { margin-top: clamp(56px, 7vw, 88px); }
 .about__actions {
   display: flex;
   flex-wrap: wrap;

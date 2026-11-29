@@ -33,7 +33,7 @@
           "settings": {
             "alt": "White crop top and sage mini skirt, arms folded between two carved sandstone columns in hard midday sun",
             "fallback": "editorial-colonnade.jpg",
-            "title": "Egyptian heritage, Greek artistry",
+            "title": "Inspired by the earth. Drawn to the light.",
             "link_label": "Read our story"
           }
         },
@@ -71,39 +71,77 @@
     },
     "enquiry": {
       "type": "enquiry",
-      "settings": {}
+      "settings": {
+        "intro": "We make every drop in limited quantities, because not everything needs to be everywhere. Once a piece is gone, it’s gone. Found one you love? Tell us how you’d like it: tailored to your measurements, with the details adjusted to suit you. We’ll come back to you with fabric, fit and timing."
+      }
     },
     "about": {
       "type": "about",
       "blocks": {
-        "limited-drops": {
+        "individuality": {
           "type": "value",
           "settings": {
-            "title": "Limited drops",
-            "text": "Each piece is made in a small run, and can be customised to you."
+            "title": "Individuality over excess.",
+            "text": "We love the idea of finding something that feels like it was made just for you. That is why we work with limited quantities."
           }
         },
-        "one-of-a-kind": {
+        "ease": {
           "type": "value",
           "settings": {
-            "title": "One of a kind",
-            "text": "A unique design on every garment, telling its own tale of mysteries and unexplored stories."
+            "title": "Ease over occasion.",
+            "text": "Beautiful clothes shouldn’t need a special reason. They should fit into your life, wherever it takes you."
           }
         },
-        "comfort": {
+        "detail": {
           "type": "value",
           "settings": {
-            "title": "Comfort from within",
-            "text": "Elegant, timeless and sustainable, so you feel free and at ease on every occasion."
+            "title": "Thoughtfulness in every detail.",
+            "text": "From the silhouettes we choose to the fabrics and finishing, we want every detail to have a reason behind it."
+          }
+        },
+        "stories": {
+          "type": "value",
+          "settings": {
+            "title": "Stories worth carrying.",
+            "text": "We believe the best things we create carry a little meaning beyond themselves."
           }
         }
       },
       "block_order": [
-        "limited-drops",
-        "one-of-a-kind",
-        "comfort"
+        "individuality",
+        "ease",
+        "detail",
+        "stories"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "About",
+        "heading_accent": "Us",
+        "lede": "A little earth. A little light. A story of our own.",
+        "intro": "<p>Maht Ra was born from a love for beautiful clothes, meaningful stories and the freedom to be yourself.</p><p>We are a contemporary Indian resort wear label inspired by the warmth of the sun, the earthy tones found in heritages and the beauty of discovering new places. Our collections bring together relaxed silhouettes, thoughtful details and a sense of ease that makes getting dressed feel effortless.</p><p>We believe clothes should feel as good as they look. Pieces you reach for on a holiday, pack for a spontaneous getaway, or wear simply for any occasion because the day feels right.</p><p>We create in limited quantities because we like the idea of clothing feeling personal. Not everything needs to be everywhere.</p><p>At Maht Ra, every collection is a little journey of its own, shaped by the places, people, stories and moments that inspire us.</p>",
+        "intro_sign": "Made to move with you. Made to feel like you.",
+        "story_label": "The story of Maht & Ra",
+        "story_title": "His light. Her truth. Her own horizon.",
+        "story_body": "<p>Every story has a beginning. Ours begins with the house of the rising sun.</p><p>In ancient Egyptian mythology, Ra was the sun god, a symbol of light, creation and life. Ma’at, associated with Ra and described in some traditions as his daughter, represented truth, balance and harmony.</p><p>We found something beautiful in their connection.</p><p>A father who gives light, and a daughter who carries it forward, finding her own way in the world.</p><p>This became the inspiration behind Maht Ra.</p><p>Maht is our modern interpretation of this story and a tribute to the fathers — a woman rooted in what she inherits, but never defined by it. She carries her history with her, embraces where she comes from and remains curious about where she is going.</p><p>For us, Maht Ra is about that balance. Between tradition and freedom, softness and strength, belonging and becoming.</p>",
+        "story_quote": "It is a reminder that you can carry the light someone gave you, your roots and where you come from and still find your own.",
+        "note_label": "A note from the founder",
+        "note_title": "Some stories are personal. This one always will be.",
+        "note_body": "<p>Maht Ra began as an idea I wanted to bring to life. But somewhere along the way, it became something much closer to my heart.</p><p>My father has been one of the biggest influences in my life. His belief in me, his encouragement and the confidence he gave me to follow my visions are things I continue to carry.</p><p>When I started thinking about the name and the story behind the brand, I kept coming back to the relationship between a father and daughter. The kind of love that gives you roots, but also gives you the confidence to find your own wings. He passed away in 2025 and I couldn’t think of a better way to keep his love for his daughter and his legacy of learning, reshaping, dreaming, failing and achieving alive.</p><p>That is when Maht Ra became the world I wanted to build and to represent for us daughters.</p><p>It is my way of bringing together two things I love: the creative freedom of building something of my own and the values and memories that have shaped the person I am.</p><p>I don’t know exactly where this journey will take us. And perhaps that is the best part of beginning something new.</p><p>I hope Maht Ra grows into a brand people feel connected to, not just for what they wear, but for what it stands for.</p><p>A little piece of my story, shared with everyone who finds a place in it. And a little piece of your interpretation makes it your story to own.</p>",
+        "note_sign": "With love,\nThe Founder, Maht Ra",
+        "inspiration_label": "The inspiration",
+        "image_left_alt": "Ivory long-sleeved wrap dress against a sandstone column carved with hieroglyphs",
+        "image_left_caption": "Egypt",
+        "image_right_alt": "The one-shoulder set and the stripe halter dress on white marble steps below a colonnade",
+        "image_right_caption": "Greece",
+        "inspiration_title": "Inspired by the earth. Drawn to the light.",
+        "inspiration_body": "<p>Our inspiration comes from the little things that make a place stay with you.</p><p>The warmth of a late afternoon sun. The movement of fabric in the wind. The colours of a desert landscape. Old architecture, distant coastlines and the feeling of having nowhere in particular to be.</p><p>We are drawn to earthy palettes, Grecian and Egyptian-inspired forms, subtle embroidery and silhouettes that allow you to move freely.</p><p>There is a little history in our inspiration, a little mythology in our storytelling and a lot of the present in the way we design.</p><p>We want our clothes to feel timeless without feeling traditional, distinctive without feeling overdone, and effortless without losing their character.</p><p>Because inspiration is everywhere. Sometimes, you just have to slow down enough to notice it.</p><p>We wanted us daughters to be the aesthetic, to make yourself feel like home with the warmth of the sun, the kiss of the waves, the touch of the winds, in it all, breathe a little wherever it may be.</p>",
+        "beliefs_label": "What we believe",
+        "goodbye_label": "A little note before you go",
+        "goodbye_body": "<p>Maht Ra is still finding its way, growing one idea, one collection and one story at a time.</p><p>If you’ve found us, we’re glad you’re here.</p><p>We hope you find something you love, something that feels like you, and perhaps a little more confidence and strength to find your own horizon through its challenges.</p>",
+        "closing": "Welcome to Maht Ra.",
+        "button_label": "View the collection",
+        "follow_label": "Follow on Instagram",
+        "follow_url": "https://www.instagram.com/mahtracouture"
+      }
     }
   },
   "order": [
