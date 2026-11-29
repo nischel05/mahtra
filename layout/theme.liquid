@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- comment -%}
+  Light only. The site has no dark mode; these stop browsers' forced or
+  automatic dark modes (and Dark Reader) from repainting it.
+{%- endcomment %}
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
 {%- if page_description %}
 <meta name="description" content="{{ page_description | escape }}">

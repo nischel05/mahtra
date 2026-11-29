@@ -1,7 +1,8 @@
 {%- comment -%}
-  1. Hero: the interactive sand field, the set buried in it, the film playing
-  in its screen and the wordmark over the screen. The only animated thing on
-  the site; assets/sand.js runs it. The film ships in assets/ (8MB).
+  1. Hero: the interactive sand field, the set buried in it and the film
+  playing in its screen, with nothing over the picture. The full logo sits
+  top-left in the header. The only animated thing on the site;
+  assets/sand.js runs it. The film ships in assets/ (8MB).
 {%- endcomment -%}
 {%- comment -%}
   asset_base: files the hero will use once they exist (the top-down set and
@@ -43,10 +44,6 @@
              aria-hidden="true">
         <source src="{{ 'mahtra-film.mp4' | asset_url }}" type="video/mp4">
       </video>
-      <h1 class="wordmark" id="hero-title">
-        <span class="logo logo--full" aria-hidden="true"></span>
-        <span class="visually-hidden">{{ shop.name }}</span>
-      </h1>
     </div>
   </div>
 

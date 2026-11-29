@@ -19,7 +19,7 @@
       "settings": {
         "heading": "The Desert",
         "heading_accent": "Breeze",
-        "limit": 8,
+        "limit": 12,
         "show_count": true,
         "show_enquire": true,
         "empty_text": "The next drop is on its way."

@@ -6,7 +6,8 @@
   - heading: the words set in uppercase, e.g. "The Desert"
   - accent: the one italic word, e.g. "Breeze"
   - id: the heading's id, for aria-labelledby
-  - tag: h1 or h2 (default h2)
+  - tag: h1, h2 or h3 (default h2)
+  - class: an extra class, optional
 
   The space before the italic word is real text, so it survives copying and
   screen readers. It is assigned, not written inside an if: Liquid drops a
@@ -19,4 +20,4 @@
     assign gap = ' '
   endif
 -%}
-<{{ tag }} class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{{ gap }}{% if accent != blank %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>
+<{{ tag }} class="section-title{% if class != blank %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{{ gap }}{% if accent != blank %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>

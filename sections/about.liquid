@@ -5,6 +5,11 @@
   parts: Opening, The story of Maht & Ra, A note from the founder, The
   inspiration, What we believe, A little note before you go. The defaults
   below and templates/index.json carry it word for word; keep them together.
+
+  Type hierarchy (client, November 2026): each part's label is its heading
+  (an h3 in the site's heading style, last word in italic, under a short
+  accent rule) and the line under it is an olive subtitle. The panel title
+  "ABOUT Us" is the h2. Only case and styling differ from the settings.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -30,18 +35,17 @@
   </div>
 
   <article class="about">
-    {%- comment -%} 1. Opening {%- endcomment -%}
+    {%- comment -%} 1. Opening: the panel title block, centred {%- endcomment -%}
     <header class="about__head">
       <span class="logo logo--mark about__mark" aria-hidden="true"></span>
-      {%- render 'section-title', heading: s.heading, accent: s.heading_accent, id: 'about-title' -%}
+      {%- render 'section-title', heading: s.heading, accent: s.heading_accent, id: 'about-title', class: 'about__panel-title' -%}
       {%- if s.lede != blank -%}
         {%- comment -%}
-          Each sentence is one unit, so the lede breaks between sentences
-          ("A little earth. A little light. / A story of our own.") and not
-          mid-phrase. A unit still wraps inside itself on a narrow screen.
+          Each sentence is one unit, so the subtitle breaks between sentences
+          and not mid-phrase. A unit still wraps inside itself on a narrow screen.
         {%- endcomment -%}
         {%- assign phrases = s.lede | escape | split: '. ' -%}
-        <p class="about__lede">
+        <p class="about__subtitle">
           {%- for phrase in phrases -%}
             <span class="about__phrase">{{ phrase }}{% unless forloop.last %}.{% endunless %}</span>
             {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
@@ -58,9 +62,9 @@
 
     {%- comment -%} 2. The story of Maht & Ra {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-story">
-      <p class="eyebrow" id="about-story">{{ s.story_label | escape }}</p>
+      {%- render 'about-heading', label: s.story_label, id: 'about-story' -%}
       {%- if s.story_title != blank -%}
-        <h3 class="about__title">{{ s.story_title | escape }}</h3>
+        <p class="about__subtitle">{{ s.story_title | escape }}</p>
       {%- endif -%}
       <div class="about__text about__rich">{{ s.story_body }}</div>
       {%- if s.story_quote != blank -%}
@@ -68,12 +72,12 @@
       {%- endif -%}
     </section>
 
-    {%- comment -%} 3. A note from the founder, on papyrus like the paper it was written on {%- endcomment -%}
+    {%- comment -%} 3. A note from the founder: heading and subtitle inside the papyrus {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-note">
       <div class="about__letter">
-        <p class="eyebrow" id="about-note">{{ s.note_label | escape }}</p>
+        {%- render 'about-heading', label: s.note_label, id: 'about-note' -%}
         {%- if s.note_title != blank -%}
-          <h3 class="about__title">{{ s.note_title | escape }}</h3>
+          <p class="about__subtitle">{{ s.note_title | escape }}</p>
         {%- endif -%}
         <div class="about__rich">{{ s.note_body }}</div>
         {%- if s.note_sign != blank -%}
@@ -84,11 +88,14 @@
 
     {%- comment -%} 4. The inspiration, with the Egypt and Greece pair {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-inspiration">
-      <p class="eyebrow" id="about-inspiration">{{ s.inspiration_label | escape }}</p>
+      {%- render 'about-heading', label: s.inspiration_label, id: 'about-inspiration' -%}
+      {%- if s.inspiration_title != blank -%}
+        <p class="about__subtitle">{{ s.inspiration_title | escape }}</p>
+      {%- endif -%}
       <div class="about__pair">
         <figure>
           {%- if s.image_left != blank -%}
-            {{ s.image_left | image_url: width: 960 | image_tag: widths: '480, 720, 960', sizes: '(min-width: 1040px) 512px, 50vw', loading: 'lazy', decoding: 'async', alt: left_alt }}
+            {{ s.image_left | image_url: width: 960 | image_tag: widths: '480, 720, 960', sizes: '(min-width: 1040px) 436px, (min-width: 600px) 50vw, 100vw', loading: 'lazy', decoding: 'async', alt: left_alt }}
           {%- else -%}
             <img src="{{ 'about-egypt.jpg' | asset_url }}" width="960" height="1200" loading="lazy" decoding="async" alt="{{ left_alt | escape }}">
           {%- endif -%}
@@ -96,26 +103,23 @@
         </figure>
         <figure>
           {%- if s.image_right != blank -%}
-            {{ s.image_right | image_url: width: 960 | image_tag: widths: '480, 720, 960', sizes: '(min-width: 1040px) 512px, 50vw', loading: 'lazy', decoding: 'async', alt: right_alt }}
+            {{ s.image_right | image_url: width: 960 | image_tag: widths: '480, 720, 960', sizes: '(min-width: 1040px) 436px, (min-width: 600px) 50vw, 100vw', loading: 'lazy', decoding: 'async', alt: right_alt }}
           {%- else -%}
             <img src="{{ 'about-greece.jpg' | asset_url }}" width="960" height="1200" loading="lazy" decoding="async" alt="{{ right_alt | escape }}">
           {%- endif -%}
           <figcaption class="eyebrow">{{ s.image_right_caption | escape }}</figcaption>
         </figure>
       </div>
-      {%- if s.inspiration_title != blank -%}
-        <h3 class="about__title">{{ s.inspiration_title | escape }}</h3>
-      {%- endif -%}
       <div class="about__text about__rich">{{ s.inspiration_body }}</div>
     </section>
 
     {%- comment -%} 5. What we believe: one card block per belief {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-beliefs">
-      <p class="eyebrow" id="about-beliefs">{{ s.beliefs_label | escape }}</p>
+      {%- render 'about-heading', label: s.beliefs_label, id: 'about-beliefs' -%}
       <ul class="about__values">
         {%- for block in section.blocks -%}
           <li {{ block.shopify_attributes }}>
-            <h3 class="about__title">{{ block.settings.title | escape }}</h3>
+            <h4 class="about__card-title">{{ block.settings.title | escape }}</h4>
             <p>{{ block.settings.text | escape }}</p>
           </li>
         {%- endfor -%}
@@ -124,10 +128,10 @@
 
     {%- comment -%} 6. A little note before you go {%- endcomment -%}
     <section class="about__block" aria-labelledby="about-goodbye">
-      <p class="eyebrow" id="about-goodbye">{{ s.goodbye_label | escape }}</p>
+      {%- render 'about-heading', label: s.goodbye_label, id: 'about-goodbye' -%}
       <div class="about__text about__rich">{{ s.goodbye_body }}</div>
       <div class="about__close">
-        <p class="about__lede">{{ s.closing | escape }}</p>
+        <p class="about__closing">{{ s.closing | escape }}</p>
         <div class="about__actions">
           {%- if s.button_label != blank -%}
             <a class="button" href="{{ s.button_url | default: '#collection' }}">{{ s.button_label | escape }}</a>

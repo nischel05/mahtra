@@ -16,10 +16,31 @@
 -%}
 <header class="site-header{% unless on_hero %} is-bar{% endunless %}">
   <div class="site-header__row">
-    <a class="brand glyph" href="{{ routes.root_url }}#top" aria-label="{{ 'general.back_to_top' | t: shop: shop.name | escape }}">
-      <span class="logo logo--mark brand__mark" aria-hidden="true"></span>
-      <span class="logo logo--word brand__word" aria-hidden="true"></span>
-    </a>
+    {%- comment -%}
+      Over the hero (homepage only) the corner holds the full stacked logo,
+      and the link is the page's one h1, "Maht Ra". When the bar takes over,
+      the full logo crossfades to the small lockup (mark with "Maht Ra"
+      beside it). Every other page shows the lockup alone.
+    {%- endcomment -%}
+    {%- if on_hero -%}
+      <h1 class="site-header__title" id="hero-title">
+        <a class="brand glyph" href="{{ routes.root_url }}#top">
+          <span class="brand__full" aria-hidden="true"><span class="logo logo--full"></span></span>
+          <span class="brand__lockup" aria-hidden="true">
+            <span class="logo logo--mark brand__mark"></span>
+            <span class="logo logo--word brand__word"></span>
+          </span>
+          <span class="visually-hidden">{{ shop.name }}</span>
+        </a>
+      </h1>
+    {%- else -%}
+      <a class="brand glyph" href="{{ routes.root_url }}#top" aria-label="{{ 'general.back_to_top' | t: shop: shop.name | escape }}">
+        <span class="brand__lockup" aria-hidden="true">
+          <span class="logo logo--mark brand__mark"></span>
+          <span class="logo logo--word brand__word"></span>
+        </span>
+      </a>
+    {%- endif -%}
     <nav class="site-nav" aria-label="{{ 'general.main_nav' | t }}">
       {%- for link in menu.links -%}
         <a class="nav-link nav-extra nav-menu" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
