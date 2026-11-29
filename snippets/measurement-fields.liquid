@@ -1,0 +1,19 @@
+{%- comment -%}
+  The four optional measurements, shared by the enquiry form and the
+  product page. The field names are fixed: they appear in the enquiry email
+  and on the order as "Height (cm)", "Bust (cm)", "Waist (cm)", "Hips (cm)".
+
+  Accepts:
+  - prefix: makes the ids unique on the page
+  - name: 'contact' (enquiry form) or 'properties' (product form)
+{%- endcomment -%}
+{%- assign fields = 'Height (cm)|Bust (cm)|Waist (cm)|Hips (cm)' | split: '|' -%}
+{%- assign keys = 'height|bust|waist|hips' | split: '|' -%}
+{%- for field in fields -%}
+  {%- assign key = keys[forloop.index0] -%}
+  {%- assign label_key = 'products.' | append: key -%}
+  <div class="field">
+    <label class="eyebrow" for="{{ prefix }}-{{ key }}">{{ label_key | t }}</label>
+    <input id="{{ prefix }}-{{ key }}" name="{{ name }}[{{ field }}]" type="text" inputmode="decimal" autocomplete="off">
+  </div>
+{%- endfor -%}

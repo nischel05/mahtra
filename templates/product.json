@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "label": "Drop 01",
+        "show_customisation": true
+      }
+    }
+  },
+  "order": ["main"]
+}

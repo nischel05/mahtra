@@ -1,0 +1,105 @@
+{%- comment -%}
+  5. Editorial: a 2x2 grid of full-bleed location photography, zero gutters,
+  one to a row below 860px. Any cell can carry an overlaid title and link.
+  Each cell's photograph is an image setting; until the client chooses one,
+  the theme file named in "Fallback file" stands in.
+{%- endcomment -%}
+<section class="editorial" id="editorial" aria-labelledby="editorial-title-{{ section.id }}">
+  <h2 class="visually-hidden" id="editorial-title-{{ section.id }}">{{ section.settings.hidden_heading | escape }}</h2>
+  <div class="editorial-grid" data-reveal>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign has_overlay = false
+        if block.settings.title != blank or block.settings.link_label != blank
+          assign has_overlay = true
+        endif
+        assign alt = block.settings.alt
+        if alt == blank and block.settings.image != blank
+          assign alt = block.settings.image.alt
+        endif
+      -%}
+      <div class="editorial__cell{% if has_overlay %} editorial__cell--feature{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{- block.settings.image | image_url: width: 1600 | image_tag:
+              widths: '600, 800, 1000, 1300, 1600',
+              sizes: '(min-width: 860px) 50vw, 100vw',
+              loading: 'lazy',
+              decoding: 'async',
+              alt: alt -}}
+        {%- elsif block.settings.fallback != blank -%}
+          <img src="{{ block.settings.fallback | asset_url }}" width="1000" height="1250" loading="lazy" decoding="async" alt="{{ alt | escape }}">
+        {%- endif -%}
+        {%- if has_overlay -%}
+          <div class="editorial__overlay">
+            {%- if block.settings.title != blank -%}
+              <h3 class="editorial__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="editorial__link" href="{{ block.settings.link_url | default: '#about' }}">{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial",
+  "class": "section-editorial",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "hidden_heading",
+      "label": "Heading for screen readers",
+      "default": "Editorial",
+      "info": "Not shown on the page; read by screen readers."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photograph",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photograph",
+          "info": "Cropped to 4:5."
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Description",
+          "info": "For screen readers: the garment and the setting."
+        },
+        {
+          "type": "text",
+          "id": "fallback",
+          "label": "Fallback file",
+          "info": "Theme file shown until a photograph is chosen. Leave as it is."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Overlay title"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Overlay link label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Overlay link",
+          "info": "Leave empty to open the About panel."
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Editorial" }]
+}
+{% endschema %}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+{%- if page_description %}
+<meta name="description" content="{{ page_description | escape }}">
+{%- endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if settings.favicon != blank %}
+<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+{%- else %}
+<link rel="icon" type="image/png" href="{{ 'logo-mahtra-mark.png' | asset_url }}">
+{%- endif %}
+<meta name="theme-color" content="#B1A49B">
+{% render 'meta-tags' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+{% render 'brand-images' %}
+{{ 'mahtra.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mahtra.js' | asset_url }}" defer></script>
+{{ content_for_header }}
+</head>
+<body class="template-{{ template.name | handle }}">
+
+{%- comment -%}
+  Loader, in the format of the founder's "Coming Soon" post: the homepage,
+  first view of a visit. Never in the theme editor, which reloads the page
+  on every change. Decorative: the page beneath is complete.
+{%- endcomment -%}
+{%- if template.name == 'index' and request.design_mode == false %}
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="logo logo--full loader__logo"></span>
+    <p class="loader__pct">0%</p>
+  </div>
+</div>
+{%- endif %}
+
+{%- comment -%}
+  An unclipped, unstuck stand-in for the hero's box: the sand loop and the
+  header watch this, because a sticky hero stays "in view" while the page
+  scrolls over it.
+{%- endcomment -%}
+{%- if template.name == 'index' %}
+<div class="hero-sentinel" aria-hidden="true"></div>
+{%- endif %}
+
+{% sections 'header-group' %}
+
+<main class="page-main" id="MainContent">
+  {{ content_for_layout }}
+</main>
+
+{% sections 'footer-group' %}
+
+</body>
+</html>

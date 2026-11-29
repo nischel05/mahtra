@@ -1,0 +1,41 @@
+{%- comment -%}
+  Brand images as CSS custom properties, so mahtra.css can use them. Each is
+  a theme setting (Theme settings → Brand images); until the client uploads
+  her own, the files shipped in assets/ stand in.
+{%- endcomment -%}
+{%- liquid
+  if settings.logo_full != blank
+    assign logo_full = settings.logo_full | image_url: width: 600
+  else
+    assign logo_full = 'logo-mahtra.png' | asset_url
+  endif
+  if settings.logo_mark != blank
+    assign logo_mark = settings.logo_mark | image_url: width: 300
+  else
+    assign logo_mark = 'logo-mahtra-mark.png' | asset_url
+  endif
+  if settings.logo_word != blank
+    assign logo_word = settings.logo_word | image_url: width: 600
+  else
+    assign logo_word = 'logo-mahtra-word.png' | asset_url
+  endif
+  if settings.texture_plaster != blank
+    assign plaster = settings.texture_plaster | image_url: width: 2000
+  else
+    assign plaster = 'brand-plaster.jpg' | asset_url
+  endif
+  if settings.texture_papyrus != blank
+    assign papyrus = settings.texture_papyrus | image_url: width: 800
+  else
+    assign papyrus = 'papyrus.jpg' | asset_url
+  endif
+-%}
+<style>
+  :root {
+    --logo-full: url("{{ logo_full }}");
+    --logo-mark: url("{{ logo_mark }}");
+    --logo-word: url("{{ logo_word }}");
+    --img-plaster: url("{{ plaster }}");
+    --img-papyrus: url("{{ papyrus }}");
+  }
+</style>

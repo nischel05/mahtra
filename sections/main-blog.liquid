@@ -1,0 +1,21 @@
+{%- comment -%} A blog: its articles as a plain list. {%- endcomment -%}
+<section class="page-plain" aria-labelledby="page-title">
+  <div class="container">
+    <h1 class="page-title" id="page-title">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <ul class="result-list">
+        {%- for article in blog.articles -%}
+          <li>
+            <p class="eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <a class="text-link" href="{{ article.url }}">{{ article.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Blog", "class": "section-blog", "settings": [] }
+{% endschema %}

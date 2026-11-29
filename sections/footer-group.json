@@ -1,0 +1,44 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "label": {
+          "type": "menu",
+          "settings": {
+            "heading": "The Label",
+            "menu": "footer"
+          }
+        },
+        "legal": {
+          "type": "policies",
+          "settings": {
+            "heading": "Legal"
+          }
+        },
+        "follow": {
+          "type": "social",
+          "settings": {
+            "heading": "Follow"
+          }
+        }
+      },
+      "block_order": [
+        "label",
+        "legal",
+        "follow"
+      ],
+      "settings": {
+        "line": "Stay tuned for the next part of Maht’s story.",
+        "button_label": "Sign up",
+        "success_text": "Thank you. You are on the list.",
+        "copyright": "Maht Ra Couture"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

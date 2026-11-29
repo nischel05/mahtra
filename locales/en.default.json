@@ -1,0 +1,79 @@
+{
+  "general": {
+    "back_to_top": "{{ shop }}, back to top",
+    "main_nav": "Main",
+    "footer_nav": "Footer",
+    "bag": "Bag ({{ count }})",
+    "close": "Close",
+    "optional": "(optional)",
+    "home": "Back to the home page",
+    "instagram": "Instagram",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page_of": "Page {{ current }} of {{ total }}",
+    "share_image_alt": "The Maht Ra temple logo in white on warm grey cracked plaster"
+  },
+  "hero": {
+    "pause_film": "Pause film",
+    "play_film": "Play film",
+    "sound_on": "Sound on",
+    "sound_off": "Sound off"
+  },
+  "products": {
+    "pieces": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "from_price": "From {{ price }}",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "add_to_bag": "Add to bag",
+    "enquire": "Enquire",
+    "enquire_about": "about the {{ title }}",
+    "empty": "The next drop is on its way.",
+    "no_image": "{{ title }}: no featured image yet",
+    "measurements": "Add your measurements",
+    "height": "Height (cm)",
+    "bust": "Bust (cm)",
+    "waist": "Waist (cm)",
+    "hips": "Hips (cm)",
+    "notes": "Notes",
+    "back": "Back to the collection"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "piece": "Piece of interest",
+    "choose_piece": "Choose a piece",
+    "message": "Message",
+    "send": "Send enquiry"
+  },
+  "newsletter": {
+    "label": "Email address",
+    "submit": "Sign up",
+    "success": "Thank you. You are on the list."
+  },
+  "cart": {
+    "quantity": "Qty",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "update": "Update bag",
+    "checkout": "Checkout",
+    "continue": "View the collection"
+  },
+  "collections": {
+    "title": "Collections"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the store",
+    "submit": "Search",
+    "none": "Nothing found for “{{ terms }}”."
+  },
+  "password": {
+    "owner": "Store owner? Enter here",
+    "label": "Password",
+    "enter": "Enter"
+  }
+}

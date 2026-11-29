@@ -1,0 +1,33 @@
+{%- comment -%}
+  A collection page, for any collection the store links to. Same tiles as
+  the homepage, without "Enquire". Paginated, 24 to a page.
+{%- endcomment -%}
+<section class="collection" aria-labelledby="collection-page-title">
+  <div class="container">
+    <div class="section-head">
+      <h1 class="page-title" id="collection-page-title">{{ collection.title | escape }}</h1>
+      {%- if collection.products_count > 0 -%}
+        <p class="eyebrow">{{ 'products.pieces' | t: count: collection.products_count }}</p>
+      {%- endif -%}
+    </div>
+    {%- if collection.description != blank -%}
+      <div class="rte">{{ collection.description }}</div>
+    {%- endif -%}
+    {%- paginate collection.products by 24 -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="product-grid">
+          {%- for product in collection.products -%}
+            {%- render 'product-card', product: product, enquire: false -%}
+          {%- endfor -%}
+        </ul>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- else -%}
+        <p class="collection__empty">{{ 'products.empty' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collection page", "class": "section-collection-page", "settings": [] }
+{% endschema %}

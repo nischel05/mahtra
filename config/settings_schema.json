@@ -1,0 +1,72 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Maht Ra",
+    "theme_version": "1.0.0",
+    "theme_author": "Maht Ra Couture",
+    "theme_documentation_url": "https://github.com/nischel05/mahtra/tree/shopify-theme",
+    "theme_support_url": "https://github.com/nischel05/mahtra/tree/shopify-theme"
+  },
+  {
+    "name": "Brand images",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The palette and type are fixed by the brand. Upload the brand's own files here; until then, the files that ship with the theme stand in."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_full",
+        "label": "Logo, full (temple and wordmark)",
+        "info": "PNG with a transparent background. Recoloured by the theme: only its shape is used."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_mark",
+        "label": "Logo, mark only",
+        "info": "Square PNG with a transparent background."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_word",
+        "label": "Logo, wordmark only",
+        "info": "PNG with a transparent background."
+      },
+      {
+        "type": "image_picker",
+        "id": "texture_plaster",
+        "label": "Plaster texture",
+        "info": "Behind the brand line, the loader and the password page. Averages #B1A49B."
+      },
+      {
+        "type": "image_picker",
+        "id": "texture_papyrus",
+        "label": "Papyrus texture",
+        "info": "Tiled at 800px behind the enquiry section and the About letter. Must tile seamlessly."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Browser tab icon",
+        "info": "Square, at least 96px."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Link preview image",
+        "info": "Shown when the site is shared. 1200 × 630."
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/mahtracouture"
+      }
+    ]
+  }
+]

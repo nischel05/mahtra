@@ -1,0 +1,99 @@
+{%- comment -%}
+  4. The Collection: the section header row, then the drop's pieces, four to
+  a row above 860px. The pieces are store data: the collection chosen below,
+  or the collection with the handle drop-01. Renders cleanly when that
+  collection is empty or missing.
+{%- endcomment -%}
+{%- liquid
+  assign drop = section.settings.collection
+  if drop == blank
+    assign drop = collections['drop-01']
+  endif
+  assign count = drop.products_count | default: 0
+  assign title_id = 'collection-title-' | append: section.id
+  assign empty_text = section.settings.empty_text
+  if empty_text == blank
+    assign empty_text = 'products.empty' | t
+  endif
+-%}
+<section class="collection" id="collection" aria-labelledby="collection-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      {%- render 'section-title',
+          heading: section.settings.heading,
+          accent: section.settings.heading_accent,
+          id: title_id -%}
+      {%- if section.settings.show_count and count > 0 -%}
+        <p class="eyebrow">{{ 'products.pieces' | t: count: count }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if count > 0 -%}
+      <ul class="product-grid" data-reveal>
+        {%- for product in drop.products limit: section.settings.limit -%}
+          {%- render 'product-card', product: product, enquire: section.settings.show_enquire -%}
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="collection__empty" data-reveal>{{ empty_text | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Desert",
+      "info": "Set in uppercase."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading, italic word",
+      "default": "Breeze",
+      "info": "The one word set in italic, after the heading."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to use the collection with the handle drop-01."
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Pieces to show",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show the number of pieces",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_enquire",
+      "label": "End each piece in \"Enquire\"",
+      "default": true,
+      "info": "Jumps to the enquiry form with the piece chosen."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text while the collection is empty",
+      "default": "The next drop is on its way."
+    }
+  ],
+  "presets": [{ "name": "Collection" }]
+}
+{% endschema %}

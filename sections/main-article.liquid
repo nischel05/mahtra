@@ -1,0 +1,15 @@
+{%- comment -%} An article: title, date and content. {%- endcomment -%}
+<article class="page-plain" aria-labelledby="page-title">
+  <div class="container">
+    <p class="eyebrow">{{ article.published_at | time_tag: format: 'date' }}</p>
+    <h1 class="page-title" id="page-title">{{ article.title | escape }}</h1>
+    {%- if article.image -%}
+      <p>{{ article.image | image_url: width: 1400 | image_tag: widths: '600, 900, 1400', sizes: '(min-width: 1304px) 1240px, 100vw', alt: article.title }}</p>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "class": "section-article", "settings": [] }
+{% endschema %}

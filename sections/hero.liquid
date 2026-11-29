@@ -1,0 +1,122 @@
+{%- comment -%}
+  1. Hero: the interactive sand field, the set buried in it, the film playing
+  in its screen and the wordmark over the screen. The only animated thing on
+  the site; assets/sand.js runs it. The film ships in assets/ (8MB).
+{%- endcomment -%}
+{%- liquid
+  if section.settings.poster != blank
+    assign poster = section.settings.poster | image_url: width: 1400
+  else
+    assign poster = 'video-poster.jpg' | asset_url
+  endif
+  assign collection_url = routes.root_url | append: '#collection'
+  if section.settings.collection_url != blank
+    assign collection_url = section.settings.collection_url
+  endif
+-%}
+<section class="hero" id="top" aria-labelledby="hero-title"
+         data-tv="{{ 'tv-topdown.png' | asset_url }}"
+         data-shell1="{{ 'shell-01.png' | asset_url }}"
+         data-shell2="{{ 'shell-02.png' | asset_url }}"
+         data-shell3="{{ 'shell-03.png' | asset_url }}">
+  <div class="hero-still">
+    <span class="ph-tag">sand-hero-still.jpg</span>
+  </div>
+
+  <div class="set set-box">
+    <div class="screen">
+      {%- comment -%}
+        The brand film, with sound. Web encode of MAHTRA4KMASTER: letterbox
+        cropped, centre 1.4:1, 1126x804, 8MB. Starts muted in the markup;
+        the script asks for sound and falls back to muted if refused.
+      {%- endcomment -%}
+      <video class="film" muted loop playsinline preload="none"
+             poster="{{ poster }}" width="1126" height="804"
+             aria-hidden="true">
+        <source src="{{ 'mahtra-film.mp4' | asset_url }}" type="video/mp4">
+      </video>
+      <h1 class="wordmark" id="hero-title">
+        <span class="logo logo--full" aria-hidden="true"></span>
+        <span class="visually-hidden">{{ shop.name }}</span>
+      </h1>
+    </div>
+  </div>
+
+  <canvas class="sand-ground" aria-hidden="true"></canvas>
+  <canvas class="sand-loose" aria-hidden="true"></canvas>
+
+  {%- comment -%}
+    Film controls (WCAG 2.2.2 and 1.4.2). Same ink and type as the corner
+    glyphs. Each label names what a click will do; the script keeps it current.
+  {%- endcomment -%}
+  <div class="film-controls">
+    <button class="nav-link glyph glyph--film" type="button" hidden
+            data-pause="{{ 'hero.pause_film' | t | escape }}"
+            data-play="{{ 'hero.play_film' | t | escape }}">{{ 'hero.pause_film' | t }}</button>
+    <button class="nav-link glyph glyph--sound" type="button" hidden
+            data-on="{{ 'hero.sound_on' | t | escape }}"
+            data-off="{{ 'hero.sound_off' | t | escape }}">{{ 'hero.sound_on' | t }}</button>
+  </div>
+
+  {%- comment -%}
+    Third header glyph. It lives in the hero so the page covers it on the
+    way down; the bar's own links take over from it.
+  {%- endcomment -%}
+  {%- if section.settings.collection_label != blank -%}
+  <a class="nav-link glyph glyph--collection" href="{{ collection_url }}">
+    {{ section.settings.collection_label | escape }}
+    <svg width="9" height="13" viewBox="0 0 9 13" aria-hidden="true" focusable="false">
+      <path d="M4.5 0.5v11.5M0.75 8.25l3.75 3.75 3.75-3.75" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+  </a>
+  {%- endif -%}
+
+  {%- comment -%}
+    Labels for hero files that do not exist yet. Shown only when the file
+    fails to load and the URL carries ?labels, so review links stay clean.
+  {%- endcomment -%}
+  <div class="hero-notes" aria-hidden="true">
+    <div class="set-box">
+      <span class="ph-tag ph-tag--tv" data-asset="{{ 'tv-topdown.png' | asset_url }}" hidden>tv-topdown.png — drawn stand-in</span>
+    </div>
+    <span class="ph-tag ph-tag--shell-01" data-asset="{{ 'shell-01.png' | asset_url }}" hidden>shell-01.png</span>
+    <span class="ph-tag ph-tag--shell-02" data-asset="{{ 'shell-02.png' | asset_url }}" hidden>shell-02.png</span>
+    <span class="ph-tag ph-tag--shell-03" data-asset="{{ 'shell-03.png' | asset_url }}" hidden>shell-03.png</span>
+  </div>
+</section>
+
+<script src="{{ 'sand.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-hero",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "The sand field and the film. The film is the theme file mahtra-film.mp4."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Film poster",
+      "info": "The still shown before the film starts, and under reduced motion. Defaults to the film's first frame."
+    },
+    {
+      "type": "text",
+      "id": "collection_label",
+      "label": "Lower-right link label",
+      "default": "Collection"
+    },
+    {
+      "type": "url",
+      "id": "collection_url",
+      "label": "Lower-right link",
+      "info": "Leave empty to jump to the collection."
+    }
+  ],
+  "presets": [{ "name": "Hero" }],
+  "enabled_on": { "templates": ["index"] }
+}
+{% endschema %}

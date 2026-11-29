@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "This page has drifted away",
+        "text": "The link may be old, or the page may have moved."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

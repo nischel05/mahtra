@@ -1,0 +1,12 @@
+{%- comment -%} Previous and next links for a paginated list. Accepts: paginate {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination cart__actions" aria-label="{{ 'general.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a class="text-link" href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>
+    {%- endif -%}
+    <p class="eyebrow">{{ 'general.page_of' | t: current: paginate.current_page, total: paginate.pages }}</p>
+    {%- if paginate.next -%}
+      <a class="text-link" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

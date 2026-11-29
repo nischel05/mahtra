@@ -1,0 +1,53 @@
+{%- comment -%}
+  A product tile: the featured image straight on the ground, the name, the
+  fabric, the price and "Sold out" when nothing is left, then Enquire. The
+  name links to the product page and the whole tile is its hit area.
+  Nothing here is hardcoded: it all comes from the product in the admin.
+
+  Accepts:
+  - product: the product
+  - enquire: true to end the tile in "Enquire" (homepage only)
+
+  The fabric line is the product metafield custom.fabric (single line text),
+  shown only when it is filled in.
+{%- endcomment -%}
+{%- liquid
+  assign media = product.featured_media
+  assign alt = media.alt | default: product.title
+  assign fabric = product.metafields.custom.fabric.value
+  assign enquire_url = routes.root_url | append: '#enquire'
+-%}
+<li class="product{% unless product.available %} is-sold-out{% endunless %}">
+  {%- if media != blank -%}
+    <div class="product__media">
+      {{- media | image_url: width: 1200 | image_tag:
+          widths: '360, 540, 720, 900, 1200',
+          sizes: '(min-width: 1304px) 290px, (min-width: 860px) calc((100vw - 120px) / 4), (min-width: 560px) calc((100vw - 72px) / 2), calc(100vw - 48px)',
+          loading: 'lazy',
+          decoding: 'async',
+          alt: alt -}}
+    </div>
+  {%- else -%}
+    <div class="product__media product__media--empty">
+      <span class="ph-tag">{{ 'products.no_image' | t: title: product.title }}</span>
+    </div>
+  {%- endif -%}
+  <h3 class="product__name"><a class="product__open" href="{{ product.url }}"><span>{{ product.title | escape }}</span></a></h3>
+  {%- if fabric != blank -%}
+    <p class="product__meta">{{ fabric | escape }}</p>
+  {%- endif -%}
+  <p class="product__meta product__price">
+    {%- if product.price_varies -%}
+      {%- assign price_min = product.price_min | money -%}
+      {{ 'products.from_price' | t: price: price_min }}
+    {%- else -%}
+      {{ product.price | money }}
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="product__sold">{{ 'products.sold_out' | t }}</span>
+    {%- endunless -%}
+  </p>
+  {%- if enquire -%}
+    <a class="product__enquire" href="{{ enquire_url }}" data-piece="{{ product.handle }}">{{ 'products.enquire' | t }}<span class="visually-hidden"> {{ 'products.enquire_about' | t: title: product.title }}</span></a>
+  {%- endif -%}
+</li>

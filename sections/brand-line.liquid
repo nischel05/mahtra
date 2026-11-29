@@ -1,0 +1,50 @@
+{%- comment -%}
+  3. Brand line: one sentence on cracked plaster, stating what Maht Ra is.
+  Plaster takes tomb text only (7:1).
+{%- endcomment -%}
+<section class="brand-line" aria-labelledby="brand-line-title-{{ section.id }}">
+  <h2 class="visually-hidden" id="brand-line-title-{{ section.id }}">{{ section.settings.hidden_heading | escape }}</h2>
+  <div class="container" data-reveal>
+    {%- if section.settings.text != blank -%}
+      <p class="brand-line__text">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <p class="brand-line__more"><a class="text-link" href="{{ section.settings.link_url | default: '#about' }}">{{ section.settings.link_label | escape }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand line",
+  "class": "section-brand-line",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Sentence",
+      "default": "For sun on your shoulders and sand between your toes."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link",
+      "info": "Leave empty to open the About panel."
+    },
+    {
+      "type": "text",
+      "id": "hidden_heading",
+      "label": "Heading for screen readers",
+      "default": "About Maht Ra",
+      "info": "Not shown on the page; read by screen readers."
+    }
+  ],
+  "presets": [{ "name": "Brand line" }]
+}
+{% endschema %}

@@ -1,0 +1,63 @@
+{%- comment -%}
+  2. Header. Over the hero: the mark, the glyph link and (once something is
+  in it) the bag, in the corners. Once the hero has scrolled away, and on
+  every other page, a limestone bar with the main menu.
+{%- endcomment -%}
+{%- liquid
+  assign on_hero = false
+  if template.name == 'index'
+    assign on_hero = true
+  endif
+  assign menu = linklists[section.settings.menu]
+  assign glyph_url = routes.root_url | append: '#enquire'
+  if section.settings.glyph_url != blank
+    assign glyph_url = section.settings.glyph_url
+  endif
+-%}
+<header class="site-header{% unless on_hero %} is-bar{% endunless %}">
+  <div class="site-header__row">
+    <a class="brand glyph" href="{{ routes.root_url }}#top" aria-label="{{ 'general.back_to_top' | t: shop: shop.name | escape }}">
+      <span class="logo logo--mark brand__mark" aria-hidden="true"></span>
+      <span class="logo logo--word brand__word" aria-hidden="true"></span>
+    </a>
+    <nav class="site-nav" aria-label="{{ 'general.main_nav' | t }}">
+      {%- for link in menu.links -%}
+        <a class="nav-link nav-extra" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+      {%- endfor -%}
+      {%- if section.settings.glyph_label != blank -%}
+        <a class="nav-link glyph" href="{{ glyph_url }}">{{ section.settings.glyph_label | escape }}</a>
+      {%- endif -%}
+      {%- comment -%} Over the hero the bag shows only once it holds something. {%- endcomment -%}
+      <a class="nav-link glyph{% if cart.item_count == 0 %} nav-extra{% endif %}" href="{{ routes.cart_url }}">{{ 'general.bag' | t: count: cart.item_count }}</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Shown in the bar once the hero has scrolled away. Suggested links: Collection (/#collection), Editorial (/#editorial)."
+    },
+    {
+      "type": "text",
+      "id": "glyph_label",
+      "label": "Corner link label",
+      "default": "Enquire",
+      "info": "Always visible, including over the hero."
+    },
+    {
+      "type": "url",
+      "id": "glyph_url",
+      "label": "Corner link",
+      "info": "Leave empty to jump to the enquiry form."
+    }
+  ]
+}
+{% endschema %}

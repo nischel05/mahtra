@@ -1,0 +1,11 @@
+{%- comment -%} A Shopify page: its title and its content. {%- endcomment -%}
+<section class="page-plain" aria-labelledby="page-title">
+  <div class="container">
+    <h1 class="page-title" id="page-title">{{ page.title | escape }}</h1>
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Page", "class": "section-page", "settings": [] }
+{% endschema %}

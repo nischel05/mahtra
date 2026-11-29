@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "collection_label": "Collection"
+      }
+    },
+    "brand-line": {
+      "type": "brand-line",
+      "settings": {
+        "text": "For sun on your shoulders and sand between your toes.",
+        "link_label": "Our story",
+        "hidden_heading": "About Maht Ra"
+      }
+    },
+    "collection": {
+      "type": "collection",
+      "settings": {
+        "heading": "The Desert",
+        "heading_accent": "Breeze",
+        "limit": 8,
+        "show_count": true,
+        "show_enquire": true,
+        "empty_text": "The next drop is on its way."
+      }
+    },
+    "editorial": {
+      "type": "editorial",
+      "blocks": {
+        "colonnade": {
+          "type": "photo",
+          "settings": {
+            "alt": "White crop top and sage mini skirt, arms folded between two carved sandstone columns in hard midday sun",
+            "fallback": "editorial-colonnade.jpg",
+            "title": "Egyptian heritage, Greek artistry",
+            "link_label": "Read our story"
+          }
+        },
+        "pylon": {
+          "type": "photo",
+          "settings": {
+            "alt": "White crop top and sage mini skirt, one hand on a carved sandstone wall and the other holding up a long braid",
+            "fallback": "editorial-pylon.jpg"
+          }
+        },
+        "stone-step": {
+          "type": "photo",
+          "settings": {
+            "alt": "Ivory fern-embroidered camisole and flared trouser, hand on hip against a sandstone wall with a pyramid behind",
+            "fallback": "editorial-stone-step.jpg"
+          }
+        },
+        "greece": {
+          "type": "photo",
+          "settings": {
+            "alt": "The stripe halter dress climbing white marble steps toward the one-shoulder set, columns behind",
+            "fallback": "editorial-greece.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "colonnade",
+        "pylon",
+        "stone-step",
+        "greece"
+      ],
+      "settings": {
+        "hidden_heading": "Editorial"
+      }
+    },
+    "enquiry": {
+      "type": "enquiry",
+      "settings": {}
+    },
+    "about": {
+      "type": "about",
+      "blocks": {
+        "limited-drops": {
+          "type": "value",
+          "settings": {
+            "title": "Limited drops",
+            "text": "Each piece is made in a small run, and can be customised to you."
+          }
+        },
+        "one-of-a-kind": {
+          "type": "value",
+          "settings": {
+            "title": "One of a kind",
+            "text": "A unique design on every garment, telling its own tale of mysteries and unexplored stories."
+          }
+        },
+        "comfort": {
+          "type": "value",
+          "settings": {
+            "title": "Comfort from within",
+            "text": "Elegant, timeless and sustainable, so you feel free and at ease on every occasion."
+          }
+        }
+      },
+      "block_order": [
+        "limited-drops",
+        "one-of-a-kind",
+        "comfort"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "brand-line",
+    "collection",
+    "editorial",
+    "enquiry",
+    "about"
+  ]
+}

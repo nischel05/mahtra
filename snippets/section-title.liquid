@@ -1,0 +1,12 @@
+{%- comment -%}
+  The one typographic move: an uppercase Cormorant heading with exactly one
+  word dropped into italic, sentence case. Used on every section heading.
+
+  Accepts:
+  - heading: the words set in uppercase, e.g. "The Desert"
+  - accent: the one italic word, e.g. "Breeze"
+  - id: the heading's id, for aria-labelledby
+  - tag: h1 or h2 (default h2)
+{%- endcomment -%}
+{%- assign tag = tag | default: 'h2' -%}
+<{{ tag }} class="section-title"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{% if accent != blank %}{% if heading != blank %} {% endif %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>

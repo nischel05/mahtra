@@ -1,0 +1,1597 @@
+:root {
+  --limestone: #F4EEE4;
+  --papyrus: #E3D6C3;
+  --sandstone: #B9835C;
+  --olive: #786547;
+  --tomb: #241913;
+  --plaster: #B1A49B;   /* brand-line ground, from the client's posts */
+  --hairline: rgba(36, 25, 19, 0.12);
+
+  --serif: "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
+  --sans: Jost, "Century Gothic", "Futura", "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --gutter: 24px;
+  --container: 1240px;
+
+  /* Width of the buried set. The canvas reads the set's box from the DOM,
+     so this one value sizes the television, its screen and the wordmark. */
+  --tv-w: min(92vw, 60vh);
+}
+@supports (height: 100svh) {
+  :root { --tv-w: min(92vw, 60svh); }
+}
+/* Above the breakpoint the set is sized from the viewport height to match
+   the client's reference: about 88% of the hero's height, screen about
+   70%. 110svh of width is 88svh of height at the set's 5:4. */
+@media (min-width: 860px) {
+  :root { --tv-w: min(72vw, 110vh); }
+  @supports (height: 100svh) {
+    :root { --tv-w: min(72vw, 110svh); }
+  }
+}
+@media (min-width: 1241px) {
+  :root { --gutter: 32px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--limestone);
+  color: var(--tomb);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  position: relative;
+  background: var(--limestone);
+  color: var(--tomb);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+}
+h1, h2, h3 { text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------
+   Loader: an approved exception to "no load animation" and to the
+   four-effect limit (client, October 2026). Cracked plaster, the logo
+   in white as on her post, and the percentage in tomb, since white
+   text would sit near 2:1 on plaster.
+   --------------------------------------------------------------- */
+html.is-loading { overflow: hidden; }
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--plaster) var(--img-plaster) center / cover no-repeat;
+  transition: opacity 600ms var(--ease), visibility 0s linear 600ms;
+  /* No JavaScript: the loader steps aside on its own after 4s. */
+  animation: loader-failsafe 0s linear 4s forwards;
+}
+@keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
+.loader.is-done { opacity: 0; visibility: hidden; }
+.loader__inner { text-align: center; }
+.loader__logo {
+  width: clamp(104px, 13vw, 156px);
+  margin: 0 auto;
+  color: #FBF8F3;
+}
+.loader__pct {
+  margin: clamp(28px, 5vh, 52px) 0 0;
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--tomb);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader { transition: none; }
+}
+
+/* ---------------------------------------------------------------
+   1. Hero
+   --------------------------------------------------------------- */
+
+/* An unclipped, unstuck stand-in for the hero's box. The canvas loop
+   watches this instead of the hero itself: a sticky element stays
+   "in view" while the page scrolls over it, so it cannot report how
+   much of the hero is still visible. */
+.hero-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
+/* Shopify wraps every section in a div, and a sticky element only sticks
+   inside its parent, so the hero's wrapper is what sticks. */
+.section-hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #9a7552;
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sand-ground { z-index: 2; }
+.sand-loose {
+  z-index: 3;
+  touch-action: pan-y;
+}
+
+.set-box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tv-w);
+  aspect-ratio: 5 / 4;
+  transform: translate(-50%, -50%);
+  /* The screen's box inside the set: a thin bezel, a touch deeper at
+     the foot. drawSet() reads the .screen box, so the drawn glass and
+     the film always line up. */
+  --scr-l: 4.5%;
+  --scr-t: 5.5%;
+  --scr-w: 91%;
+  --scr-h: 87%;
+}
+.set { z-index: 1; }
+
+.screen {
+  position: absolute;
+  left: var(--scr-l);
+  top: var(--scr-t);
+  width: var(--scr-w);
+  height: var(--scr-h);
+  overflow: hidden;
+  background: #0e0a08;
+  display: grid;
+  place-items: center;
+}
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Tint between the film and the wordmark. The film runs from pale
+   limestone relief to night frames; this keeps limestone type above
+   3:1 against its palest frames. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(20, 14, 10, 0.45);
+}
+
+.wordmark {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  width: calc(var(--tv-w) * 0.21);
+  color: var(--limestone);
+}
+
+/* The supplied logo, recoloured through a mask so one file serves every
+   ground: limestone on the film and the footer, tomb in the bar. */
+.logo {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--logo-src) center / contain no-repeat;
+  mask: var(--logo-src) center / contain no-repeat;
+}
+.logo--full { --logo-src: var(--logo-full); aspect-ratio: 258 / 309; }
+.logo--mark { --logo-src: var(--logo-mark); aspect-ratio: 1; }
+.logo--word { --logo-src: var(--logo-word); aspect-ratio: 258 / 74; }
+
+/* No-JS: a labelled placeholder stands where the canvas would be. */
+.hero-still {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--sandstone);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+}
+.hero.is-live .hero-still { display: none; }
+
+/* Labels for hero assets that do not exist yet. Shown only when the
+   file fails to load, so a missing asset is visible rather than silent. */
+.hero-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.ph-tag {
+  position: absolute;
+  display: inline-block;
+  padding: 5px 8px;
+  background: rgba(36, 25, 19, 0.78);
+  color: var(--limestone);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.ph-tag[hidden] { display: none; }
+.hero-still .ph-tag { position: static; }
+.ph-tag--tv { left: 0; bottom: 100%; margin-bottom: 8px; }
+.ph-tag--shell-01 { right: 3%; top: 74%; }
+.ph-tag--shell-02 { right: 3%; top: 86%; }
+.ph-tag--shell-03 { left: 3%; top: 82%; }
+
+/* ---------------------------------------------------------------
+   2. Header
+   Over the hero: three glyphs in the corners, no bar. Once the hero
+   has scrolled away it becomes a limestone bar with the full nav.
+   --------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 64px;
+  pointer-events: none;   /* the sand stays touchable between the glyphs */
+}
+.site-header__row {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+}
+.site-header a { pointer-events: auto; }
+.site-header [hidden] { display: none; }
+
+.nav-link {
+  display: inline-block;
+  padding: 12px 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  color: inherit;
+  text-decoration: none;
+}
+.brand__mark { width: 36px; }
+.brand__word { width: 76px; }
+
+/* Over the hero, each glyph takes the ink that reads on the sand
+   beneath it; the script measures that from the light field. */
+.glyph { color: var(--glyph-ink, var(--tomb)); }
+
+/* Glyph state */
+.site-header:not(.is-bar) .nav-extra,
+.site-header:not(.is-bar) .brand__word { display: none; }
+
+/* Bar state */
+.site-header.is-bar {
+  background: var(--limestone);
+  color: var(--tomb);
+  pointer-events: auto;
+}
+.site-header.is-bar .site-header__row {
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+}
+.site-header.is-bar .glyph { color: var(--tomb); }
+.site-header.is-bar .brand__mark { width: 30px; }
+
+.glyph--collection {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.glyph--collection svg { display: block; }
+/* Film controls, lower left, opposite "Collection". */
+.film-controls {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 5;
+  display: flex;
+  gap: 24px;
+}
+/* Narrow phones: stack them so they clear "Collection". */
+@media (max-width: 399px) {
+  .film-controls { flex-direction: column; gap: 0; }
+}
+.glyph--film,
+.glyph--sound {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.glyph--film:hover,
+.glyph--sound:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+@media (max-width: 559px) {
+  .site-nav { gap: 16px; }
+  /* Not enough room beside three nav links: the mark alone. */
+  .site-header.is-bar .brand__word { display: none; }
+}
+
+/* ---------------------------------------------------------------
+   Page body: everything from section 3 scrolls over the hero
+   --------------------------------------------------------------- */
+.page-main {
+  position: relative;
+  background: var(--limestone);
+}
+/* Every section after the hero scrolls over it. */
+.page-main > .shopify-section:not(.section-hero) {
+  position: relative;
+  z-index: 1;
+  background: var(--limestone);
+}
+/* Pages without the hero start below the fixed bar. */
+body:not(.template-index) .page-main { padding-top: 64px; }
+.container {
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 3. Section reveal. Visible by default; the script adds .will-reveal
+   only when it can also take it away again. */
+.will-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+}
+.will-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .will-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   3. Brand line
+   --------------------------------------------------------------- */
+/* Cracked plaster, matched to the client's "Coming Soon" post
+   (mean #B1A49B). Text stays tomb: the post's cream lettering would sit
+   near 2:1 on this ground, tomb holds 7:1. */
+.brand-line {
+  background: var(--plaster) var(--img-plaster) center / cover no-repeat;
+  padding: clamp(72px, 10vw, 136px) 0;
+}
+/* Olive would fall to about 2:1 on plaster, so links here keep their
+   colour on hover and only thicken. */
+.brand-line .text-link:hover,
+.brand-line .text-link:focus-visible { color: var(--tomb); }
+.brand-line .text-link:focus-visible { outline-color: var(--tomb); }
+.brand-line__text {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--tomb);
+}
+
+/* Anchor jumps land below the sticky bar. */
+.page-main section[id],
+.enquiry-form,
+.newsletter { scroll-margin-top: 64px; }
+
+/* Section heading: uppercase Cormorant with one word dropped into
+   italic. Used on every section heading and nowhere else.
+   500 is the specified weight; it is not among the loaded weights, so
+   browsers render the nearest one, 400. */
+.section-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.section-title em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+/* ---------------------------------------------------------------
+   4. The Collection
+   --------------------------------------------------------------- */
+.collection {
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+
+.product-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 48px;
+}
+@media (min-width: 860px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 64px;
+  }
+}
+@media (max-width: 559px) {
+  .product-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.product__media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.product__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__name {
+  margin: 0 0 4px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.product__name span { padding-bottom: 3px; }
+.product__meta {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.product__enquire {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tomb);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.product__enquire:hover,
+.product__enquire:focus-visible {
+  color: var(--olive);
+  text-decoration-thickness: 2px;
+}
+
+/* 4. Product hover: pointer devices only, never a tap state. */
+@media (hover: hover) and (pointer: fine) {
+  .product__media img {
+    transition: transform 900ms var(--ease);
+  }
+  .product:hover .product__media img,
+  .product:focus-within .product__media img {
+    transform: scale(1.03);
+  }
+  .product__name span {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 320ms var(--ease);
+  }
+  .product:hover .product__name span,
+  .product:focus-within .product__name span {
+    background-size: 100% 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product__media img { transition: none; }
+  .product:hover .product__media img,
+  .product:focus-within .product__media img { transform: none; }
+  .product__name span { transition: none; }
+}
+
+/* ---------------------------------------------------------------
+   5. Editorial
+   Full bleed, zero gutters, zero gaps.
+   --------------------------------------------------------------- */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 860px) {
+  .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.editorial__cell {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.editorial__cell img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The colonnade frame is pale sky above and pale ground below, so the
+   overlay sits on a tomb gradient rising from the lower edge. It keeps
+   the link above 4.5:1 and the title above 3:1. */
+.editorial__cell--feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(36, 25, 19, 0.66) 0%,
+    rgba(36, 25, 19, 0.40) 32%,
+    rgba(36, 25, 19, 0) 58%);
+}
+.editorial__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: clamp(24px, 4vw, 56px);
+  color: var(--limestone);
+}
+.editorial__title {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.editorial__link {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--limestone);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+/* On photography the olive hover and focus colours would vanish, so
+   the link keeps its colour, thickens, and takes a limestone ring. */
+.editorial__link:hover,
+.editorial__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+.editorial__link:focus-visible {
+  outline-color: var(--limestone);
+}
+
+/* 6. Banner — cut. Its frame (images/banner-temple-wide.jpg) has not
+   been shot, and the editorial grid already does its job. */
+
+/* ---------------------------------------------------------------
+   7. Enquire
+   --------------------------------------------------------------- */
+/* Papyrus fibre, as on the founder's story posts. Tileable. */
+.enquire {
+  background: var(--papyrus) var(--img-papyrus) 0 0 / 800px repeat;
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+.enquire__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+@media (min-width: 860px) {
+  .enquire__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gutter);
+  }
+}
+.enquire__intro {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.enquiry-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px var(--gutter);
+}
+@media (min-width: 560px) {
+  .enquiry-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field--wide { grid-column: 1 / -1; }
+}
+.field label {
+  display: block;
+  margin-bottom: 8px;
+}
+.field__note {
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+/* Accessibility exception to "nothing else gets a border": the limestone
+   fill alone sits at about 1.2:1 on papyrus, below the 3:1 a field's
+   edge needs, so each field takes a 1px tomb underline. Agreed with the
+   client. */
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--tomb);
+  border-radius: 0;
+  background: var(--limestone);
+  color: var(--tomb);
+  font-family: var(--sans);
+  /* 16px, not the 15px body size: iOS Safari zooms the page into any
+     field set smaller than 16px. */
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field textarea {
+  min-height: 156px;
+  resize: vertical;
+}
+.select-wrap {
+  position: relative;
+}
+.select-wrap select { padding-right: 44px; }
+.select-wrap svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.enquire__alt { margin: 20px 0 0; max-width: 62ch; }
+
+/* Measurements fold-out. Opens without a transition (four effects). */
+.measure { grid-column: 1 / -1; }
+.measure summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.measure summary::-webkit-details-marker { display: none; }
+.measure summary::before {
+  content: "+";
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+.measure[open] summary::before { content: "\2212"; }
+.measure__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--gutter);
+  margin-top: 16px;
+}
+@media (min-width: 560px) {
+  .measure__fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.form-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 0;
+  background: var(--olive);
+  color: var(--limestone);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.button:hover,
+.button:focus-visible { background: var(--tomb); }
+.button--submit { border-radius: 999px; }
+
+.form-status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.form-status:empty { display: none; }
+
+/* ---------------------------------------------------------------
+   8. Footer
+   Tomb ground. Sandstone is allowed as text here and only here.
+   --------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--tomb);
+  color: var(--limestone);
+  padding: clamp(64px, 8vw, 104px) 0 32px;
+}
+.footer__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+}
+@media (min-width: 860px) {
+  .footer__main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gutter);
+  }
+}
+
+.footer__brand {
+  display: block;
+  width: 92px;
+  margin: 0 0 28px;
+  color: var(--limestone);
+}
+
+.footer__line {
+  max-width: 36ch;
+  margin: 0 0 24px;
+}
+
+.newsletter label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--sandstone);
+}
+.newsletter__row {
+  display: flex;
+  max-width: 440px;
+}
+/* Same underline exception as the enquiry fields. */
+.newsletter input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--limestone);
+  border-radius: 0;
+  background: transparent;
+  color: var(--limestone);
+  font-family: var(--sans);
+  font-size: 16px;   /* see .field input: avoids iOS focus zoom */
+  font-weight: 300;
+  line-height: 1.5;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.newsletter .button { flex: 0 0 auto; }
+.newsletter .form-status { margin-top: 12px; }
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+.footer__heading {
+  margin: 0 0 16px;
+  color: var(--sandstone);
+}
+.footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer__links li + li { margin-top: 4px; }
+.footer-link {
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--limestone);
+  text-decoration: none;
+}
+.footer-link:hover,
+.footer-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(56px, 7vw, 96px);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--sandstone);
+}
+.footer__legal p { margin: 0; }
+
+/* ---------------------------------------------------------------
+   Product tiles and the product page
+   A tile's name links to the product page; the whole tile is its hit
+   area. The About dialog below keeps the old panel styles, and appears
+   without a transition: CLAUDE.md allows four motion effects.
+   --------------------------------------------------------------- */
+.product { position: relative; }
+.product__open {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.product__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.product__enquire {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 12px 0;   /* a 35px tap target; the 11px text alone is too small on a phone */
+  margin: -12px 0;
+}
+
+html.has-panel { overflow: hidden; }
+
+.piece-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(1180px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--limestone);
+  color: var(--tomb);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.piece-panel::backdrop { background: rgba(36, 25, 19, 0.55); }
+
+.piece-panel__bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px var(--gutter);
+  background: var(--limestone);
+}
+.piece-panel__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.piece__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 24px var(--gutter) clamp(72px, 9vw, 120px);
+}
+@media (min-width: 860px) {
+  .piece__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .piece__info {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.piece__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.piece__gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.piece__title {
+  margin: 10px 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.piece__desc {
+  max-width: 62ch;
+  margin: 20px 0 24px;
+}
+.piece__details {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.piece__details li + li { margin-top: 6px; }
+.piece__details .eyebrow {
+  display: inline-block;
+  min-width: 64px;
+}
+
+/* Sizes: the filter-style pill, the one place besides the submit
+   button with a radius. The choice rides along to the enquiry. */
+.sizes {
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+.sizes legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+.sizes__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sizes input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.sizes span {
+  display: inline-block;
+  min-width: 52px;
+  padding: 15px 18px;   /* about 42px tall: a comfortable thumb target */
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.sizes label:hover span { border-color: var(--tomb); }
+.sizes input:checked + span {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--limestone);
+}
+.sizes input:focus-visible + span {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+
+/* Body links (CLAUDE.md, Links) */
+.text-link {
+  color: var(--tomb);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--olive);
+  text-decoration-thickness: 2px;
+}
+.brand-line__more {
+  margin: 28px 0 0;
+  text-align: center;
+}
+.brand-line__more .text-link {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------
+   About: a full-screen panel, opened from the footer and the brand
+   line, with its own address (#about). Copy adapted from the
+   founder's Instagram, with her permission.
+   --------------------------------------------------------------- */
+.about-panel { width: 100%; }
+.about {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px var(--gutter) 96px;
+}
+.about__head {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.about__mark {
+  width: 52px;
+  margin: 0 auto 28px;
+  color: var(--tomb);
+}
+.about__lede {
+  margin: 24px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.about__intro {
+  max-width: 62ch;
+  margin: 32px auto 0;
+}
+
+.about__block { margin-top: clamp(72px, 9vw, 120px); }
+.about__block > .eyebrow {
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--hairline);
+}
+.about__title {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+.about__names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px var(--gutter);
+  margin: 0;
+}
+@media (min-width: 560px) {
+  .about__names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.about__names dt {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.about__names dd {
+  max-width: 44ch;
+  margin: 10px 0 0;
+}
+.about__bridge {
+  max-width: 62ch;
+  margin: 40px 0 0;
+}
+.about__quote {
+  max-width: 22ch;
+  margin: 56px auto 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* The letter sits on papyrus, like the paper it was written on. */
+.about__letter {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px);
+  background: var(--papyrus) var(--img-papyrus) 0 0 / 800px repeat;
+}
+.about__letter p { margin: 0 0 18px; }
+.about__letter .about__salute,
+.about__letter .about__sign {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.about__letter .about__sign { margin: 28px 0 0; }
+.about__context {
+  max-width: 62ch;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.about__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 32px;
+}
+.about__pair figure { margin: 0; }
+.about__pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.about__pair figcaption { margin-top: 12px; }
+.about__text { max-width: 62ch; }
+
+.about__values {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px var(--gutter);
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 860px) {
+  .about__values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.about__values .about__title { font-size: clamp(24px, 2.6vw, 32px); }
+.about__values p { margin: 0; }
+
+.about__close {
+  margin-top: clamp(80px, 10vw, 128px);
+  text-align: center;
+}
+.about__close .about__lede { font-size: clamp(30px, 4vw, 48px); }
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+  margin-top: 32px;
+}
+.about__actions .text-link {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ===============================================================
+   Shopify theme additions (November 2026)
+   Price, stock, the product page, the bag and Shopify's own pages.
+   Same palette, type and surfaces as everything above.
+   =============================================================== */
+
+/* Tile price and stock */
+.product__price {
+  margin: -8px 0 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.product__sold {
+  margin-left: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.product.is-sold-out .product__media img { opacity: 0.72; }
+
+/* A product with no featured image yet: a labelled block, so the gap is
+   visible rather than silent. */
+.product__media--empty,
+.piece__empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background: var(--papyrus);
+}
+.product__media--empty .ph-tag,
+.piece__empty .ph-tag { position: static; white-space: normal; text-align: center; }
+
+.collection__empty {
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Product page */
+.piece__price {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.piece__desc > :first-child { margin-top: 0; }
+.piece__desc > :last-child { margin-bottom: 0; }
+.piece__desc a { color: var(--tomb); text-underline-offset: 5px; }
+.piece__desc a:hover,
+.piece__desc a:focus-visible { color: var(--olive); }
+.piece__gallery--single { grid-template-columns: minmax(0, 1fr); }
+.piece__gallery img,
+.piece__gallery video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.sizes .is-unavailable span { text-decoration: line-through; text-decoration-thickness: 1px; }
+.piece__form .measure { margin: 0 0 28px; }
+.piece__form .field { margin-top: 20px; }
+.piece__form .measure__fields .field { margin-top: 0; }
+/* The product page sits on limestone, where a limestone fill vanishes:
+   fields take papyrus, with the same 1px tomb underline. */
+.piece__form .field input,
+.piece__form .field textarea { background: var(--papyrus); }
+.piece__form .field textarea { min-height: 112px; }
+.piece__add { min-width: 220px; }
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--papyrus);
+  color: var(--tomb);
+  cursor: not-allowed;
+}
+.piece__back { margin: 28px 0 0; }
+.piece__back .text-link,
+.cart__actions .text-link {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* The bag */
+.cart,
+.page-plain {
+  padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 9vw, 120px);
+}
+.cart__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cart__item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px var(--gutter);
+  align-items: start;
+}
+.cart__item + .cart__item { margin-top: 40px; }
+@media (min-width: 560px) {
+  .cart__item {
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+  }
+}
+.cart__media {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+.cart__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cart__name a { color: inherit; text-decoration: none; }
+.cart__name a:hover,
+.cart__name a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.cart__props {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cart__props .eyebrow { margin-right: 8px; }
+.cart__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  grid-column: 2;
+}
+@media (min-width: 560px) {
+  .cart__controls {
+    grid-column: 3;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}
+.cart__qty { display: flex; align-items: center; gap: 12px; }
+.cart__qty input {
+  width: 64px;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--tomb);   /* the field-edge exception */
+  border-radius: 0;
+  background: var(--papyrus);
+  color: var(--tomb);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 300;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.cart__line-price { margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+.cart__summary {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  margin-top: clamp(48px, 6vw, 72px);
+}
+@media (min-width: 860px) {
+  .cart__summary { justify-items: end; text-align: right; }
+}
+.cart__total {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.cart__note { margin: 0; max-width: 62ch; font-size: 13px; }
+.cart__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.link-button {
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: var(--tomb);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.link-button:hover,
+.link-button:focus-visible { color: var(--olive); text-decoration-thickness: 2px; }
+.cart__empty { max-width: 62ch; margin: 0 0 28px; }
+
+/* Plain pages: Shopify pages, search, blog, 404, policies */
+.page-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.page-plain .page-title { margin-bottom: 32px; }
+.rte { max-width: 62ch; }
+.rte h2,
+.rte h3 {
+  margin: 1.6em 0 0.4em;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.rte a {
+  color: var(--tomb);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+.rte a:hover,
+.rte a:focus-visible { color: var(--olive); text-decoration-thickness: 2px; }
+.rte img { max-width: 100%; height: auto; }
+
+.shopify-policy__container {
+  max-width: calc(62ch + 2 * var(--gutter)) !important;
+  margin: 0 auto;
+  padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(72px, 9vw, 120px) !important;
+}
+.shopify-policy__title h1 {
+  margin: 0 0 32px;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.05;
+  text-align: left;
+}
+.shopify-policy__body a { color: var(--tomb); text-underline-offset: 5px; }
+
+.search-form {
+  display: flex;
+  gap: var(--gutter);
+  max-width: 560px;
+  margin: 0 0 clamp(40px, 5vw, 56px);
+}
+.search-form .field { flex: 1 1 auto; }
+.search-form .field input { background: var(--papyrus); }
+.search-form .button { align-self: end; }
+.result-list { list-style: none; margin: 0; padding: 0; }
+.result-list li + li { margin-top: 20px; }
+
+.form-errors { margin: 0; padding: 0; list-style: none; }
+
+/* Password page: the loader's plaster, held still */
+.password {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px var(--gutter);
+  background: var(--plaster) var(--img-plaster) center / cover no-repeat;
+  text-align: center;
+}
+.password__logo { width: clamp(104px, 13vw, 156px); margin: 0 auto 36px; color: #FBF8F3; }
+.password__message {
+  max-width: 30ch;
+  margin: 0 auto 36px;
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.4vw, 42px);
+  font-weight: 300;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+/* Plaster takes tomb text only (7:1). */
+.password .newsletter { margin: 0 auto; max-width: 440px; text-align: left; }
+.password .newsletter label { color: var(--tomb); }
+.password .newsletter input { border-bottom-color: var(--tomb); color: var(--tomb); }
+.password__admin { margin-top: 40px; }
+.password__admin summary { cursor: pointer; display: inline-block; }
+.password__admin form { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+.password__admin input {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--tomb);
+  border-radius: 0;
+  background: var(--limestone);
+  color: var(--tomb);
+  font: 300 16px/1.5 var(--sans);
+}
+.cart__remove {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pagination { margin-top: 48px; }

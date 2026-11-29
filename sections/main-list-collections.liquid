@@ -1,0 +1,15 @@
+{%- comment -%} Every collection in the store, as a plain list. {%- endcomment -%}
+<section class="page-plain" aria-labelledby="page-title">
+  <div class="container">
+    <h1 class="page-title" id="page-title">{{ 'collections.title' | t }}</h1>
+    <ul class="result-list">
+      {%- for collection in collections -%}
+        <li><a class="text-link" href="{{ collection.url }}">{{ collection.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collections list", "class": "section-list-collections", "settings": [] }
+{% endschema %}
