@@ -19,7 +19,6 @@
     <div class="section-head" data-reveal>
       {%- render 'section-title',
           heading: section.settings.heading,
-          accent: section.settings.heading_accent,
           id: title_id -%}
     </div>
 
@@ -94,14 +93,8 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Limited",
-      "info": "Set in uppercase."
-    },
-    {
-      "type": "text",
-      "id": "heading_accent",
-      "label": "Heading, italic word",
-      "default": "Drops"
+      "default": "Limited drops",
+      "info": "As written, in sentence case."
     },
     {
       "type": "textarea",
@@ -147,6 +140,10 @@
       "default": "Thank you. We will come back to you shortly."
     }
   ],
-  "presets": [{ "name": "Enquiry" }]
+  "presets": [
+    {
+      "name": "Enquiry"
+    }
+  ]
 }
 {% endschema %}

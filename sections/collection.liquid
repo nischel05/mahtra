@@ -21,7 +21,6 @@
     <div class="section-head" data-reveal>
       {%- render 'section-title',
           heading: section.settings.heading,
-          accent: section.settings.heading_accent,
           id: title_id -%}
       {%- if section.settings.show_count and count > 0 -%}
         <p class="eyebrow">{{ 'products.pieces' | t: count: count }}</p>
@@ -33,6 +32,26 @@
         {%- for product in drop.products limit: section.settings.limit -%}
           {%- render 'product-card', product: product, enquire: section.settings.show_enquire -%}
         {%- endfor -%}
+        {%- comment -%}
+          A brand tile fills the empty end of the last row: papyrus with the
+          full logo, no text, no link. It spans the empty cells of the
+          4-column grid, and in the 2-column grid shows only when one cell is
+          empty. Nothing renders when the pieces fill every row.
+        {%- endcomment -%}
+        {%- liquid
+          assign shown = count
+          if shown > section.settings.limit
+            assign shown = section.settings.limit
+          endif
+          assign over_four = shown | modulo: 4
+          assign over_two = shown | modulo: 2
+        -%}
+        {%- if over_four != 0 -%}
+          {%- assign fill = 4 | minus: over_four -%}
+          <li class="grid-fill{% if over_two == 1 %} grid-fill--pair{% endif %}" aria-hidden="true" style="--fill: {{ fill }}">
+            <span class="logo logo--full grid-fill__logo"></span>
+          </li>
+        {%- endif -%}
       </ul>
     {%- else -%}
       <p class="collection__empty" data-reveal>{{ empty_text | escape }}</p>
@@ -49,15 +68,8 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "The Desert",
-      "info": "Set in uppercase."
-    },
-    {
-      "type": "text",
-      "id": "heading_accent",
-      "label": "Heading, italic word",
-      "default": "Breeze",
-      "info": "The one word set in italic, after the heading."
+      "default": "The Desert Breeze",
+      "info": "As written, in sentence case."
     },
     {
       "type": "collection",
@@ -94,6 +106,10 @@
       "default": "The next drop is on its way."
     }
   ],
-  "presets": [{ "name": "Collection" }]
+  "presets": [
+    {
+      "name": "Collection"
+    }
+  ]
 }
 {% endschema %}

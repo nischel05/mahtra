@@ -10,7 +10,7 @@
 <section class="cart" aria-labelledby="{{ title_id }}">
   <div class="container">
     <div class="section-head">
-      {%- render 'section-title', heading: section.settings.heading, accent: section.settings.heading_accent, id: title_id, tag: 'h1' -%}
+      {%- render 'section-title', heading: section.settings.heading, id: title_id, tag: 'h1' -%}
       {%- if cart.item_count > 0 -%}
         <p class="eyebrow">{{ 'products.pieces' | t: count: cart.item_count }}</p>
       {%- endif -%}
@@ -80,10 +80,25 @@
   "name": "Bag",
   "class": "section-cart",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Your" },
-    { "type": "text", "id": "heading_accent", "label": "Heading, italic word", "default": "Bag" },
-    { "type": "text", "id": "empty_text", "label": "Text when the bag is empty", "default": "Your bag is empty." },
-    { "type": "text", "id": "note", "label": "Note beneath the subtotal", "default": "Shipping and taxes are worked out at checkout." }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your bag",
+      "info": "As written, in sentence case."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Text when the bag is empty",
+      "default": "Your bag is empty."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note beneath the subtotal",
+      "default": "Shipping and taxes are worked out at checkout."
+    }
   ]
 }
 {% endschema %}

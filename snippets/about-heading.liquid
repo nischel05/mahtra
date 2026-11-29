@@ -1,19 +1,11 @@
 {%- comment -%}
-  An About part's heading: the part's label set by the site's heading rule,
-  uppercase with its last word in italic, sentence case ("The story of Maht &
-  Ra" becomes THE STORY OF MAHT & *Ra*). The label setting is unchanged;
-  only its case and styling are. An h3, under the panel's h2.
+  An About part's heading: the part's label as written, in sentence case,
+  under a short accent rule. An h3, under the panel's h2.
 
   Accepts:
   - label: the part's label setting
   - id: the heading's id, for the part's aria-labelledby
 {%- endcomment -%}
-{%- liquid
-  assign words = label | strip | split: ' '
-  assign accent = words | last | capitalize
-  assign lead_count = words.size | minus: 1
-  assign lead = words | slice: 0, lead_count | join: ' '
--%}
 {%- if label != blank -%}
-  {%- render 'section-title', heading: lead, accent: accent, id: id, tag: 'h3', class: 'about__heading' -%}
+  {%- render 'section-title', heading: label, id: id, tag: 'h3', class: 'about__heading' -%}
 {%- endif -%}

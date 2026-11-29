@@ -9,7 +9,7 @@
     "brand-line": {
       "type": "brand-line",
       "settings": {
-        "text": "For sun on your shoulders and sand between your toes.",
+        "text": "A little earth. A little light. A story of our own.",
         "link_label": "Our story",
         "hidden_heading": "About Maht Ra"
       }
@@ -17,8 +17,7 @@
     "collection": {
       "type": "collection",
       "settings": {
-        "heading": "The Desert",
-        "heading_accent": "Breeze",
+        "heading": "The Desert Breeze",
         "limit": 12,
         "show_count": true,
         "show_enquire": true,
@@ -31,31 +30,35 @@
         "colonnade": {
           "type": "photo",
           "settings": {
-            "alt": "White crop top and sage mini skirt, arms folded between two carved sandstone columns in hard midday sun",
+            "alt": "The white crop top and sage mini skirt, full length beside a sandstone colossus, pyramids behind",
             "fallback": "editorial-colonnade.jpg",
             "title": "Inspired by the earth. Drawn to the light.",
-            "link_label": "Read our story"
+            "link_label": "Read our story",
+            "image": "shopify://shop_images/editorial-01.jpg"
           }
         },
         "pylon": {
           "type": "photo",
           "settings": {
-            "alt": "White crop top and sage mini skirt, one hand on a carved sandstone wall and the other holding up a long braid",
-            "fallback": "editorial-pylon.jpg"
+            "alt": "The blush halter set walking out of a carved sandstone corridor, a palm at the end",
+            "fallback": "editorial-pylon.jpg",
+            "image": "shopify://shop_images/editorial-02.jpg"
           }
         },
         "stone-step": {
           "type": "photo",
           "settings": {
-            "alt": "Ivory fern-embroidered camisole and flared trouser, hand on hip against a sandstone wall with a pyramid behind",
-            "fallback": "editorial-stone-step.jpg"
+            "alt": "The ivory fern-embroidered co-ord in a carved sandstone doorway, one arm raised to the stone",
+            "fallback": "editorial-stone-step.jpg",
+            "image": "shopify://shop_images/editorial-03.jpg"
           }
         },
         "greece": {
           "type": "photo",
           "settings": {
             "alt": "The stripe halter dress climbing white marble steps toward the one-shoulder set, columns behind",
-            "fallback": "editorial-greece.jpg"
+            "fallback": "editorial-greece.jpg",
+            "image": "shopify://shop_images/editorial-04.jpg"
           }
         }
       },
@@ -73,7 +76,8 @@
       "type": "enquiry",
       "settings": {
         "intro": "We make every drop in limited quantities, because not everything needs to be everywhere. Once a piece is gone, it’s gone. Found one you love? Tell us how you’d like it: tailored to your measurements, with the details adjusted to suit you. We’ll come back to you with fabric, fit and timing.",
-        "alt_link_url": "https://ig.me/m/mahtracouture"
+        "alt_link_url": "https://ig.me/m/mahtracouture",
+        "heading": "Limited drops"
       }
     },
     "about": {
@@ -115,8 +119,7 @@
         "stories"
       ],
       "settings": {
-        "heading": "About",
-        "heading_accent": "Us",
+        "heading": "About us",
         "lede": "A little earth. A little light. A story of our own.",
         "intro": "<p>Maht Ra was born from a love for beautiful clothes, meaningful stories and the freedom to be yourself.</p><p>We are a contemporary Indian resort wear label inspired by the warmth of the sun, the earthy tones found in heritages and the beauty of discovering new places. Our collections bring together relaxed silhouettes, thoughtful details and a sense of ease that makes getting dressed feel effortless.</p><p>We believe clothes should feel as good as they look. Pieces you reach for on a holiday, pack for a spontaneous getaway, or wear simply for any occasion because the day feels right.</p><p>We create in limited quantities because we like the idea of clothing feeling personal. Not everything needs to be everywhere.</p><p>At Maht Ra, every collection is a little journey of its own, shaped by the places, people, stories and moments that inspire us.</p>",
         "intro_sign": "Made to move with you. Made to feel like you.",
@@ -129,7 +132,7 @@
         "note_body": "<p>Maht Ra began as an idea I wanted to bring to life. But somewhere along the way, it became something much closer to my heart.</p><p>My father has been one of the biggest influences in my life. His belief in me, his encouragement and the confidence he gave me to follow my visions are things I continue to carry.</p><p>When I started thinking about the name and the story behind the brand, I kept coming back to the relationship between a father and daughter. The kind of love that gives you roots, but also gives you the confidence to find your own wings. He passed away in 2025 and I couldn’t think of a better way to keep his love for his daughter and his legacy of learning, reshaping, dreaming, failing and achieving alive.</p><p>That is when Maht Ra became the world I wanted to build and to represent for us daughters.</p><p>It is my way of bringing together two things I love: the creative freedom of building something of my own and the values and memories that have shaped the person I am.</p><p>I don’t know exactly where this journey will take us. And perhaps that is the best part of beginning something new.</p><p>I hope Maht Ra grows into a brand people feel connected to, not just for what they wear, but for what it stands for.</p><p>A little piece of my story, shared with everyone who finds a place in it. And a little piece of your interpretation makes it your story to own.</p>",
         "note_sign": "With love,\nThe Founder, Maht Ra",
         "inspiration_label": "The inspiration",
-        "image_left_alt": "Ivory long-sleeved wrap dress against a sandstone column carved with hieroglyphs",
+        "image_left_alt": "The oat linen wrap maxi, full length against a sandstone wall, a carved pillar in the foreground",
         "image_left_caption": "Egypt",
         "image_right_alt": "The one-shoulder set and the stripe halter dress on white marble steps below a colonnade",
         "image_right_caption": "Greece",
@@ -141,7 +144,9 @@
         "closing": "Welcome to Maht Ra.",
         "button_label": "View the collection",
         "follow_label": "Follow on Instagram",
-        "follow_url": "https://www.instagram.com/mahtracouture"
+        "follow_url": "https://www.instagram.com/mahtracouture",
+        "image_left": "shopify://shop_images/about-egypt.jpg",
+        "image_right": "shopify://shop_images/about-greece.jpg"
       }
     }
   },

@@ -3,12 +3,13 @@
     "main": {
       "type": "main-cart",
       "settings": {
-        "heading": "Your",
-        "heading_accent": "Bag",
+        "heading": "Your bag",
         "empty_text": "Your bag is empty.",
         "note": "Shipping and taxes are worked out at checkout."
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

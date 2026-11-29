@@ -1,23 +1,13 @@
 {%- comment -%}
-  The one typographic move: an uppercase Cormorant heading with exactly one
-  word dropped into italic, sentence case. Used on every section heading.
+  A section heading: plain Cormorant, set as written in sentence case
+  ("The Desert Breeze", "Limited drops", "About us"). No uppercase transform
+  and no italic accent word: that rule was retired in November 2026.
 
   Accepts:
-  - heading: the words set in uppercase, e.g. "The Desert"
-  - accent: the one italic word, e.g. "Breeze"
+  - heading: the heading as written
   - id: the heading's id, for aria-labelledby
   - tag: h1, h2 or h3 (default h2)
   - class: an extra class, optional
-
-  The space before the italic word is real text, so it survives copying and
-  screen readers. It is assigned, not written inside an if: Liquid drops a
-  block whose body is only whitespace, which once rendered "ABOUTUs".
 {%- endcomment -%}
-{%- liquid
-  assign tag = tag | default: 'h2'
-  assign gap = ''
-  if heading != blank and accent != blank
-    assign gap = ' '
-  endif
--%}
-<{{ tag }} class="section-title{% if class != blank %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}{{ gap }}{% if accent != blank %}<em>{{ accent | escape }}</em>{% endif %}</{{ tag }}>
+{%- assign tag = tag | default: 'h2' -%}
+<{{ tag }} class="section-title{% if class != blank %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>{{ heading | escape }}</{{ tag }}>

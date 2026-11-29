@@ -313,13 +313,16 @@ html.is-loading { overflow: hidden; }
   position: absolute;   /* placed against the fixed header */
   top: 24px;
   left: var(--gutter);
-  height: clamp(64px, 9vh, 104px);
+  height: clamp(96px, 14vh, 140px);
   aspect-ratio: 258 / 309;
   color: var(--tomb);
+  /* A soft limestone halo, so "Maht Ra" under the mark reads on the sand
+     (client, November 2026). The one glow on the site. */
+  filter: drop-shadow(0 0 10px rgb(244 238 228 / 0.7));
 }
 .brand__full .logo { width: 100%; height: 100%; }
 @media (max-width: 767px) {
-  .brand__full { height: 60px; }
+  .brand__full { height: 72px; }
 }
 .brand__full,
 .brand__lockup {
@@ -490,24 +493,17 @@ body:not(.template-index) .page-main { padding-top: 64px; }
 .enquiry-form,
 .newsletter { scroll-margin-top: 64px; }
 
-/* Section heading: uppercase Cormorant with one word dropped into
-   italic. Used on every section heading and nowhere else.
-   500 is the specified weight; it is not among the loaded weights, so
-   browsers render the nearest one, 400. */
+/* Section heading: plain Cormorant 400, set as written in sentence case,
+   no tracking (client, November 2026; the uppercase heading with one
+   italic word is retired). Large enough to lead its section. */
 .section-title {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.section-title em {
-  font-style: italic;
+  font-size: clamp(28px, 3vw, 40px);
   font-weight: 400;
+  line-height: 1.15;
   letter-spacing: 0;
-  text-transform: none;
+  text-wrap: balance;
 }
 
 .eyebrow {
@@ -538,13 +534,15 @@ body:not(.template-index) .page-main { padding-top: 64px; }
 }
 
 .product-grid {
+  --grid-gap: var(--gutter);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--gutter);
+  column-gap: var(--grid-gap);
   row-gap: 48px;
+  container-type: inline-size;   /* lets the brand tile size itself from a column */
 }
 @media (min-width: 860px) {
   .product-grid {
@@ -555,7 +553,37 @@ body:not(.template-index) .page-main { padding-top: 64px; }
 /* Under 768px: still two to a row, closer together, so eight pieces are
    four screens rather than eight. Names may wrap to two lines. */
 @media (max-width: 767px) {
-  .product-grid { column-gap: 16px; row-gap: 40px; }
+  .product-grid { --grid-gap: 16px; row-gap: 40px; }
+}
+
+/* The brand tile at the empty end of the last row: papyrus with the full
+   logo in tomb, the height of one card's 3:4 photo and level with the
+   photos in its row. No text, no link, no hover. In the 2-column grid
+   (below 860px) it shows only when one cell is empty. */
+.grid-fill {
+  display: none;
+  align-self: start;
+  place-items: center;
+  background: var(--papyrus) var(--img-papyrus) 0 0 / 800px repeat;
+}
+.grid-fill__logo {
+  height: 55%;
+  aspect-ratio: 258 / 309;
+  color: var(--tomb);
+}
+@media (min-width: 860px) {
+  .grid-fill {
+    display: grid;
+    grid-column: span var(--fill);
+    height: calc((100cqw - 3 * var(--grid-gap)) / 4 * 4 / 3);
+  }
+}
+@media (max-width: 859px) {
+  .grid-fill--pair {
+    display: grid;
+    grid-column: span 1;
+    height: calc((100cqw - var(--grid-gap)) / 2 * 4 / 3);
+  }
 }
 
 .product__media {
@@ -655,17 +683,19 @@ body:not(.template-index) .page-main { padding-top: 64px; }
   object-fit: cover;
 }
 
-/* The colonnade frame is pale sky above and pale ground below, so the
-   overlay sits on a tomb gradient rising from the lower edge. It keeps
-   the link above 4.5:1 and the title above 3:1. */
+/* The overlay cell's photograph (editorial-01.jpg, edited November 2026)
+   ends in pale sand. The tomb gradient rising from the lower edge is set
+   to hold even over white: the title's top line (about a quarter of the
+   way up, two lines on a phone) above 3:1, and the 11px link at the
+   bottom above 4.5:1. The upper third of the photograph is untouched. */
 .editorial__cell--feature::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(to top,
-    rgba(36, 25, 19, 0.66) 0%,
-    rgba(36, 25, 19, 0.40) 32%,
-    rgba(36, 25, 19, 0) 58%);
+    rgba(36, 25, 19, 0.74) 0%,
+    rgba(36, 25, 19, 0.56) 36%,
+    rgba(36, 25, 19, 0) 66%);
 }
 .editorial__overlay {
   position: absolute;
@@ -1195,7 +1225,7 @@ html.has-panel { overflow: hidden; }
 
    Type hierarchy (client, November 2026). Sizes run from 375px to
    1440px wide, linearly, as clamp(mobile, ..., desktop):
-     panel title "ABOUT Us"        56 / 36px, uppercase Cormorant 400
+     panel title "About us"        56 / 36px, Cormorant 400, as written
      part heading                  40 / 28px, same style
      closing "Welcome to Maht Ra." 40 / 28px, sentence case
      pull quote                    30 / 22px, italic
@@ -1225,7 +1255,7 @@ html.has-panel { overflow: hidden; }
   font-size: clamp(36px, calc(28.96px + 1.878vw), 56px);
   font-weight: 400;
   line-height: 1.05;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 .about__intro {
   max-width: 680px;
@@ -1235,14 +1265,14 @@ html.has-panel { overflow: hidden; }
 /* A sentence of the subtitle: breaks fall between sentences where they fit. */
 .about__phrase { display: inline-block; max-width: 100%; }
 
-/* Part headings: the label, in the site's heading rule, under a short
-   sandstone accent rule (a fill, never text). */
+/* Part headings: the label as written, under a short sandstone accent
+   rule (a fill, never text). */
 .about__heading {
   margin: 0;
   font-size: clamp(28px, calc(23.77px + 1.127vw), 40px);
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 .about__heading::before {
   content: "";
