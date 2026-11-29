@@ -72,7 +72,8 @@
     "enquiry": {
       "type": "enquiry",
       "settings": {
-        "intro": "We make every drop in limited quantities, because not everything needs to be everywhere. Once a piece is gone, it’s gone. Found one you love? Tell us how you’d like it: tailored to your measurements, with the details adjusted to suit you. We’ll come back to you with fabric, fit and timing."
+        "intro": "We make every drop in limited quantities, because not everything needs to be everywhere. Once a piece is gone, it’s gone. Found one you love? Tell us how you’d like it: tailored to your measurements, with the details adjusted to suit you. We’ll come back to you with fabric, fit and timing.",
+        "alt_link_url": "https://ig.me/m/mahtracouture"
       }
     },
     "about": {

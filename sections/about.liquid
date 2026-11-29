@@ -121,7 +121,7 @@
           {%- if s.button_label != blank -%}
             <a class="button" href="{{ s.button_url | default: '#collection' }}">{{ s.button_label | escape }}</a>
           {%- endif -%}
-          {%- if s.follow_label != blank -%}
+          {%- if s.follow_label != blank and s.follow_url != blank -%}
             <a class="text-link" href="{{ s.follow_url }}" rel="me noopener">{{ s.follow_label | escape }}</a>
           {%- endif -%}
         </div>
@@ -349,7 +349,7 @@
       "type": "url",
       "id": "follow_url",
       "label": "Second link",
-      "default": "https://www.instagram.com/mahtracouture"
+      "info": "The Instagram address, set in the homepage template. Leave empty to hide the link."
     }
   ],
   "blocks": [
