@@ -362,16 +362,27 @@
     gap: 10px;
   }
   .glyph--collection svg { display: block; }
-  .glyph--film {
+  /* Film controls, lower left, opposite "Collection". */
+  .film-controls {
     position: absolute;
     left: var(--gutter);
     bottom: var(--gutter);
     z-index: 5;
+    display: flex;
+    gap: 24px;
+  }
+  /* Narrow phones: stack them so they clear "Collection". */
+  @media (max-width: 399px) {
+    .film-controls { flex-direction: column; gap: 0; }
+  }
+  .glyph--film,
+  .glyph--sound {
     border: 0;
     background: none;
     cursor: pointer;
   }
-  .glyph--film:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .glyph--film:hover,
+  .glyph--sound:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
   @media (max-width: 559px) {
     .site-nav { gap: 16px; }
@@ -1331,11 +1342,13 @@
 
   <div class="set set-box">
     <div class="screen">
+      <!-- The brand film, with sound. Web encode of MAHTRA4KMASTER: letterbox
+           cropped, centre 1.4:1, 1126x804, 8MB. Starts muted in the markup;
+           the script asks for sound and falls back to muted if refused. -->
       <video class="film" muted loop playsinline preload="none"
-             poster="images/video-poster.jpg" width="960" height="408"
+             poster="images/video-poster.jpg" width="1126" height="804"
              aria-hidden="true">
-        <source src="videos/mahtra-draft1.mp4" type="video/mp4">
-        <source src="videos/mahtra-draft1.webm" type="video/webm">
+        <source src="videos/mahtra-film.mp4" type="video/mp4">
       </video>
       <h1 class="wordmark" id="hero-title">
         <span class="logo logo--full" aria-hidden="true"></span>
@@ -1349,7 +1362,11 @@
 
   <!-- Pause control for the looping film (WCAG 2.2.2). Same ink and type
        as the corner glyphs; the script sets its label and state. -->
-  <button class="nav-link glyph glyph--film" type="button" aria-pressed="false" hidden>Pause film</button>
+  <!-- Each label names what a click will do; the script keeps it current. -->
+  <div class="film-controls">
+    <button class="nav-link glyph glyph--film" type="button" hidden>Pause film</button>
+    <button class="nav-link glyph glyph--sound" type="button" hidden>Sound on</button>
+  </div>
 
   <!-- Third header glyph. It lives in the hero so the page covers it on
        the way down; the bar's own Collection link takes over from it. -->
@@ -2826,30 +2843,56 @@
   }
 
   // --- Film ----------------------------------------------------------------
-  video.muted = true;
   // The visitor's own pause wins over everything else, including the
   // hero coming back into view. Reduced motion starts paused.
   const filmButton = hero.querySelector('.glyph--film');
+  const soundButton = hero.querySelector('.glyph--sound');
   let filmHeld = reduced;
-  const showFilmState = () => {
+
+  // Sound. The film asks to play with sound. Most browsers refuse sound
+  // until the visitor has interacted with the site, so a refusal falls back
+  // to muted playback and the Sound on control does the rest; a click is the
+  // gesture browsers need. A visitor's choice holds for the rest of the visit.
+  let wantSound = true;
+  try { if (window.sessionStorage.getItem('mahtra-sound') === 'off') wantSound = false; } catch (e) { /* storage blocked */ }
+  const showControls = () => {
     filmButton.textContent = filmHeld ? 'Play film' : 'Pause film';
-    filmButton.setAttribute('aria-pressed', String(filmHeld));
+    soundButton.textContent = video.muted ? 'Sound on' : 'Sound off';
   };
+  video.addEventListener('volumechange', showControls);
+
   function playFilm() {
     if (filmHeld || !heroVisible) return;
+    video.muted = !wantSound;
     const p = video.play();
-    if (p && p.catch) p.catch(() => {});
+    if (p && p.catch) p.catch(() => {
+      if (video.muted) return;
+      // Sound refused: play muted, and stop asking until the visitor does.
+      wantSound = false;
+      video.muted = true;
+      video.play().catch(() => {});
+    });
+    showControls();
   }
+
   filmButton.hidden = false;
-  showFilmState();
+  soundButton.hidden = false;
+  showControls();
+  soundButton.addEventListener('click', () => {
+    wantSound = video.muted;          // the click is the gesture that allows sound
+    video.muted = !wantSound;
+    try { window.sessionStorage.setItem('mahtra-sound', wantSound ? 'on' : 'off'); } catch (e) { /* storage blocked */ }
+    if (wantSound && !filmHeld && video.paused) playFilm();
+    showControls();
+  });
   // Loader: the film counts as ready at its first frame, or straight away
   // when it is held on its poster.
   video.addEventListener('loadeddata', () => loaderReport('film', 1), { once: true });
   if (filmHeld) loaderReport('film', 1);
   filmButton.addEventListener('click', () => {
     filmHeld = !filmHeld;
-    showFilmState();
     if (filmHeld) video.pause(); else playFilm();
+    showControls();
   });
 
   // --- Assets that may not exist yet --------------------------------------
