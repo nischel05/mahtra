@@ -40,9 +40,9 @@
         "pylon": {
           "type": "photo",
           "settings": {
-            "alt": "The blush halter set walking out of a carved sandstone corridor, a palm at the end",
+            "alt": "The ivory collar corset set against the sloping sandstone wall of a pyramid, one hand on the stone",
             "fallback": "editorial-pylon.jpg",
-            "image": "shopify://shop_images/editorial-02.jpg"
+            "image": "shopify://shop_images/editorial-02b.jpg"
           }
         },
         "stone-step": {

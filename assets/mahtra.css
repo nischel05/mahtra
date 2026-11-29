@@ -534,15 +534,13 @@ body:not(.template-index) .page-main { padding-top: 64px; }
 }
 
 .product-grid {
-  --grid-gap: var(--gutter);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--grid-gap);
+  column-gap: var(--gutter);
   row-gap: 48px;
-  container-type: inline-size;   /* lets the brand tile size itself from a column */
 }
 @media (min-width: 860px) {
   .product-grid {
@@ -553,37 +551,7 @@ body:not(.template-index) .page-main { padding-top: 64px; }
 /* Under 768px: still two to a row, closer together, so eight pieces are
    four screens rather than eight. Names may wrap to two lines. */
 @media (max-width: 767px) {
-  .product-grid { --grid-gap: 16px; row-gap: 40px; }
-}
-
-/* The brand tile at the empty end of the last row: papyrus with the full
-   logo in tomb, the height of one card's 3:4 photo and level with the
-   photos in its row. No text, no link, no hover. In the 2-column grid
-   (below 860px) it shows only when one cell is empty. */
-.grid-fill {
-  display: none;
-  align-self: start;
-  place-items: center;
-  background: var(--papyrus) var(--img-papyrus) 0 0 / 800px repeat;
-}
-.grid-fill__logo {
-  height: 55%;
-  aspect-ratio: 258 / 309;
-  color: var(--tomb);
-}
-@media (min-width: 860px) {
-  .grid-fill {
-    display: grid;
-    grid-column: span var(--fill);
-    height: calc((100cqw - 3 * var(--grid-gap)) / 4 * 4 / 3);
-  }
-}
-@media (max-width: 859px) {
-  .grid-fill--pair {
-    display: grid;
-    grid-column: span 1;
-    height: calc((100cqw - var(--grid-gap)) / 2 * 4 / 3);
-  }
+  .product-grid { column-gap: 16px; row-gap: 40px; }
 }
 
 .product__media {
@@ -1451,7 +1419,6 @@ html.has-panel { overflow: hidden; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-.product.is-sold-out .product__media img { opacity: 0.72; }
 
 /* A product with no featured image yet: a labelled block, so the gap is
    visible rather than silent. */
